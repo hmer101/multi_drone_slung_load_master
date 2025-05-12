@@ -12,6 +12,10 @@
       "--volume=/tmp/.X11-unix:/tmp/.X11-unix"
     ],
 
+    // "--gpus", "all",
+    // "--env=NVIDIA_VISIBLE_DEVICES=all",
+    // "--env=NVIDIA_DRIVER_CAPABILITIES=compute,video,utility",
+
     "workspaceFolder": "/${localWorkspaceFolderBasename}",
     "workspaceMount": "source=${localWorkspaceFolder},target=/${localWorkspaceFolderBasename},type=bind",
     
