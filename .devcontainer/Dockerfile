@@ -72,7 +72,7 @@ RUN git config --global user.name "Harvey Merton" \
 
 # Define the version you want to install
 # Update this to the latest version
-ENV BALENA_CLI_VERSION=v20.2.3  
+ENV BALENA_CLI_VERSION=v20.2.3
 
 # Download and install Balena CLI
 RUN curl -L "https://github.com/balena-io/balena-cli/releases/download/$BALENA_CLI_VERSION/balena-cli-$BALENA_CLI_VERSION-linux-x64-standalone.zip" -o balena-cli.zip \
@@ -134,3 +134,13 @@ RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
 
 # Add aliases to .bashrc
 RUN echo 'alias zenoh_gcs="bash /env_drone_dev/ws_ros2/src/zenoh_vendor/tools/zenoh_gcs.sh"' >> ~/.bashrc
+
+
+##############
+### GPU DRIVERS ##
+# (update 570 to correct version for your GPU - check in `additional drivers' on your host system)
+##############
+RUN apt-get update && apt-get install -y \
+    libgl1-mesa-glx \
+    libgl1-mesa-dri \
+    libnvidia-gl-570
