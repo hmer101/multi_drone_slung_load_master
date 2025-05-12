@@ -17,8 +17,7 @@ Code to acompany the ICRA 2025 submission "A Platform for Visual Pose Estimation
 ## Installation
 ### Installation instructions - Docker devcontainer
 #### Prerequisites
-- [Docker Desktop](https://docs.docker.com/desktop/setup/install/linux/)
-- [Docker apt install](https://docs.docker.com/engine/install/ubuntu/)
+- [Docker apt install](https://docs.docker.com/engine/install/ubuntu/) (preferred if Linux) or [Docker Desktop](https://docs.docker.com/desktop/setup/install/linux/)
      Allow X11 connections to Docker by running this in a host Linux terminal:
      ```
      xhost +local:root
@@ -43,11 +42,11 @@ git submodule update --init --recursive
    - Open the multi_drone_slung_load_master folder
    - Open VSCode's command pallet (Cntrl + shift + p) and type: 'rebuild and reopen in container'. Run this command
   
-4. Run setup inside the container
+4. Run setup inside the container (may be done automatically by devcontainer)
    - In VSCode terminal inside the container, run:
 
      ```
-     cd multi_drone_slung_load_master
+     cd /multi_drone_slung_load_master
      source ./setup.sh
      ```
 
