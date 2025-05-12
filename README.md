@@ -18,6 +18,10 @@ Code to acompany the ICRA 2025 submission "A Platform for Visual Pose Estimation
 ### Installation instructions - Docker devcontainer
 #### Prerequisites
 - [Docker Desktop](https://docs.docker.com/desktop/setup/install/linux/)
+     Allow X11 connections to Docker by running this in a host Linux terminal:
+     ```
+     xhost +local:root
+     ```
 - VS code + containers extension (sign in to sync extensions)
 - Git with appropriate authentication such as `gh auth login'
 
