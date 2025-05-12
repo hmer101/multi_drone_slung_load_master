@@ -133,7 +133,8 @@ RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
 ##############
 
 # Add aliases to .bashrc
-RUN echo 'alias zenoh_gcs="bash /env_drone_dev/ws_ros2/src/zenoh_vendor/tools/zenoh_gcs.sh"' >> ~/.bashrc
+#RUN echo 'alias zenoh_gcs="bash /env_drone_dev/ws_ros2/src/zenoh_vendor/tools/zenoh_gcs.sh"' >> ~/.bashrc
+RUN echo 'alias sim_slung="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/spawn_slung_sitl_gazebo.sh"' >> ~/.bashrc
 
 
 ##############
@@ -144,3 +145,7 @@ RUN apt-get update && apt-get install -y \
     libgl1-mesa-glx \
     libgl1-mesa-dri \
     libnvidia-gl-570
+
+
+#### TO MOVE EARLIER
+RUN apt-get install -y tmux
