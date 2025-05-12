@@ -10,19 +10,19 @@ print_stage() {
 ##############
 ### Git submodules ###
 ##############
-#print_stage "Stage 1: Git setup"
-#cd /multi_drone_slung_load_master
+print_stage "Stage 1: Git setup"
+cd /multi_drone_slung_load_master
 
 # Set all Git modules as safe
 #git config --global --unset-all safe.directory 
 #git submodule foreach 'git config --global --add safe.directory $(pwd)'
 
-#git config --global --add safe.directory '*'
+git config --global --add safe.directory '*'
 
 # Make sure all submodules are at the version specified in the master GitHub (should be if cloned with: git clone https://github.com/hmer101/multi_drone_slung_load_master.git --recurse-submodules)
 # git submodule foreach 'git stash' # To stash changes for each submodule before switching
 
-#git submodule update --init --recursive
+git submodule update --init --recursive
 
 # Check that each submodule is of the expected commit (look at folders in GitHub online for e.g. 'name@3ft48d' to see expected commit) 
 # git submodule status
@@ -31,15 +31,15 @@ print_stage() {
 ##############
 ### Micro-XRCE-DDS-Agent ###
 ##############
-# print_stage "Stage 2: Micro-XRCE-DDS-Agent setup"
+print_stage "Stage 2: Micro-XRCE-DDS-Agent setup"
 
-# cd /multi_drone_slung_load_master/repos/Micro-XRCE-DDS-Agent
-# mkdir build
-# cd build
-# cmake ..
-# make
-# sudo make install
-# sudo ldconfig /usr/local/lib/
+cd /multi_drone_slung_load_master/repos/Micro-XRCE-DDS-Agent
+mkdir build
+cd build
+cmake ..
+make
+sudo make install
+sudo ldconfig /usr/local/lib/
 
 
 ##############
@@ -48,8 +48,8 @@ print_stage() {
 print_stage "Stage 3: ROS2 workspace setup"
 
 # Build first part of workspace (ensures that a funcitoning colcon workspace is created before making frame transforms)
-# cd /multi_drone_slung_load_master/ws_ros2/
-# colcon build --packages-select  px4_msgs
+cd /multi_drone_slung_load_master/ws_ros2/
+colcon build --packages-select  px4_msgs
 
 # Make the frame_transforms.so
 cd /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/multi_drone_slung_load/frame_transforms && \
@@ -61,8 +61,8 @@ make && \
 cp frame_transforms.cpython-310-x86_64-linux-gnu.so ../../frame_transforms.so
 
 # Build second part of workspace
-# cd /multi_drone_slung_load_master/ws_ros2/
-# colcon build --packages-skip px4_msgs
+cd /multi_drone_slung_load_master/ws_ros2/
+colcon build --packages-skip px4_msgs
 
 
 ##############
@@ -74,10 +74,10 @@ cp frame_transforms.cpython-310-x86_64-linux-gnu.so ../../frame_transforms.so
 ##############
 ### PX4 ###
 ##############
-#print_stage "Stage 5: PX4 setup"
+print_stage "Stage 5: PX4 setup"
 
-#bash /multi_drone_slung_load_master/repos/PX4-Autopilot/Tools/setup/ubuntu.sh
-# cd /multi_drone_slung_load_master/repos/PX4-Autopilot/
-# make px4_sitl gz_x500 # simulation
+bash /multi_drone_slung_load_master/repos/PX4-Autopilot/Tools/setup/ubuntu.sh
+cd /multi_drone_slung_load_master/repos/PX4-Autopilot/
+make px4_sitl gz_x500 # simulation
 
 # make px4_fmu-v6x_default # Hardware
