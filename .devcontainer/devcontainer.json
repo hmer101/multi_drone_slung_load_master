@@ -7,7 +7,9 @@
     },
     "runArgs": [
       "--privileged",
-      "--network=host"
+      "--network=host",
+      "--env=DISPLAY=${env:DISPLAY}",
+      "--volume=/tmp/.X11-unix:/tmp/.X11-unix"
     ],
 
     "workspaceFolder": "/${localWorkspaceFolderBasename}",
