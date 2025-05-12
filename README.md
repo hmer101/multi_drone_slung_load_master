@@ -15,11 +15,45 @@ Code to acompany the ICRA 2025 submission "A Platform for Visual Pose Estimation
 - Flight in testing apparatus: https://bit.ly/3Xrp9rz
 
 ## Installation
-### Prerequisites
+### Installation instructions - Docker devcontainer
+#### Prerequisites
+- [Docker Desktop](https://docs.docker.com/desktop/setup/install/linux/)
+- VS code + containers extension (sign in to sync extensions)
+- Git with appropriate authentication such as `gh auth login'
+
+#### Steps
+1. Clone
+```
+git clone -b feature/mocap https://github.com/hmer101/multi_drone_slung_load_master.git --recurse-submodules
+```
+
+2. Setup submodules
+```
+cd multi_drone_slung_load_master
+git submodule update --init --recursive
+```
+
+3. Open devcontainer in VSCode
+   - Open VSCode
+   - Open the multi_drone_slung_load_master folder
+   - Open VSCode's command pallet (Cntrl + shift + p) and type: 'rebuild and reopen in container'. Run this command
+  
+4. Run setup inside the container
+   - In VSCode terminal inside the container, run:
+
+     ```
+     cd multi_drone_slung_load_master
+     source ./setup.sh
+     ```
+
+The deveopment environment is now set up and built so code can be run in the environment as normal.
+
+### Installation instructions - source
+#### Prerequisites
 - Ubuntu 22.04
 - ROS2 Humble
 
-### Installation instructions
+#### Steps
 1. Install all prerequisites 
 2. Clone the repository and all submodules to your home directory (~/) with:
 ```
