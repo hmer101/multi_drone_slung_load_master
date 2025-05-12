@@ -16,3 +16,9 @@
 [submodule "ws_ros2/src/highbay_vicon_px4"]
 	path = ws_ros2/src/highbay_vicon_px4
 	url = https://github.com/hmer101/highbay_vicon_px4.git
+[submodule "repos/Micro-XRCE-DDS-Agent"]
+	path = repos/Micro-XRCE-DDS-Agent
+	url = https://github.com/hmer101/Micro-XRCE-DDS-Agent.git
+[submodule "repos/drone_offboard_computer"]
+	path = repos/drone_offboard_computer
+	url = https://github.com/hmer101/drone_offboard_computer.git

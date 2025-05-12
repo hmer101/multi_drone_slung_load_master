@@ -1,0 +1,23 @@
+{
+    "name": "multi_drone_slung_load_master",
+
+    "build": {
+      "dockerfile": "Dockerfile",
+      "context": ".."
+    },
+    "runArgs": [
+      "--privileged",
+      "--network=host"
+    ],
+
+    "workspaceFolder": "/${localWorkspaceFolderBasename}",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/${localWorkspaceFolderBasename},type=bind",
+    
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "ms-vscode-remote.remote-containers"
+        ]
+      }
+    } 
+}

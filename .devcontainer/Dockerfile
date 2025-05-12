@@ -1,0 +1,136 @@
+FROM osrf/ros:humble-desktop
+
+##############
+### SYSTEM ###
+##############
+
+# Add ubuntu user with same UID and GID as your host system, if it doesn't already exist
+# Since Ubuntu 24.04, a non-root user is created by default with the name vscode and UID=1000
+ARG USERNAME=ubuntu
+ARG USER_UID=1000
+ARG USER_GID=$USER_UID
+RUN if ! id -u $USER_UID >/dev/null 2>&1; then \
+        groupadd --gid $USER_GID $USERNAME && \
+        useradd -s /bin/bash --uid $USER_UID --gid $USER_GID -m $USERNAME; \
+    fi
+# Add sudo support for the non-root user
+RUN apt-get update && \
+    apt-get install -y sudo && \
+    echo "$USERNAME ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/$USERNAME && \
+    chmod 0440 /etc/sudoers.d/$USERNAME
+
+# Switch from root to user
+USER $USERNAME
+
+# Add user to video group to allow access to webcam
+RUN sudo usermod --append --groups video $USERNAME
+
+# Update all packages and install others
+RUN sudo apt-get update && \
+    sudo apt upgrade -y && \
+    sudo apt install -y git && \
+    sudo apt-get install -y nano
+
+
+# Ensure root user
+USER root
+
+# Set noninteractive mode for any prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+##############
+### GITHUB ###
+##############
+
+# Install gh for authentication
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | tee /usr/share/keyrings/githubcli-archive-keyring.gpg > /dev/null \
+    && chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
+    && apt update \
+    && apt install -y gh
+
+# Copy the token file into the container
+COPY .auth/token_gh.txt /root/token_gh.txt
+
+# Authenticate GitHub using the token from the file
+RUN cat /root/token_gh.txt | gh auth login --with-token && rm /root/token_gh.txt
+
+# Setup git credentials
+RUN git config --global user.name "Harvey Merton" \
+    && git config --global user.email "hmer101@mit.edu"
+
+
+##############
+### BALENA ###
+##############
+
+# Define the version you want to install
+# Update this to the latest version
+ENV BALENA_CLI_VERSION=v20.2.3  
+
+# Download and install Balena CLI
+RUN curl -L "https://github.com/balena-io/balena-cli/releases/download/$BALENA_CLI_VERSION/balena-cli-$BALENA_CLI_VERSION-linux-x64-standalone.zip" -o balena-cli.zip \
+    && unzip balena-cli.zip -d /opt \
+    && rm balena-cli.zip
+
+# Add Balena CLI to the PATH
+ENV PATH="/opt/balena-cli:$PATH"
+
+# Login to Balena
+# Copy the token file into the container
+COPY .auth/token_balena.txt /root/token_balena.txt
+
+# Authenticate Balena using the token from the file
+RUN cat /root/token_balena.txt | balena login --token && rm /root/token_balena.txt
+
+
+
+##############
+### ROS2 ###
+##############
+
+# Source the ROS setup file
+RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc
+RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+RUN echo "source ./ws_ros2/install/setup.bash" >> ~/.bashrc
+
+
+# Install cycloneDDS
+### Install and configure cyclonedds 
+RUN apt install -y ros-humble-rmw-cyclonedds-cpp && \
+    echo >> ~/.bashrc && \
+    echo '# ROS2 RTPS network' >> ~/.bashrc && \
+    #echo 'export ROS_DOMAIN_ID=10' >> ~/.bashrc && \
+    #echo 'export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp' >> ~/.bashrc && \
+    #echo 'export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET' >> ~/.bashrc && \
+    #echo 'export CYCLONEDDS_URI="<CycloneDDS><Domain><General><NetworkInterfaceAddress>wlo1</NetworkInterfaceAddress></General></Domain></CycloneDDS>"' >> ~/.bashrc && \
+    echo >> ~/.bashrc && \
+    echo '# Path to library for cyclonedds' >> ~/.bashrc && \
+    echo 'export LD_LIBRARY_PATH=/opt/ros/humble/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH' >> ~/.bashrc && \
+    echo >> ~/.bashrc && \
+    echo '# Source ros distro' >> ~/.bashrc && \
+    echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc
+
+
+### ZENOH
+####################
+RUN apt update && apt install -y unzip
+
+RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc
+RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
+RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
+RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
+
+
+##############
+### ALIASES ##
+##############
+
+# Add aliases to .bashrc
+RUN echo 'alias zenoh_gcs="bash /env_drone_dev/ws_ros2/src/zenoh_vendor/tools/zenoh_gcs.sh"' >> ~/.bashrc
