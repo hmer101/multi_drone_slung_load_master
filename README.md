@@ -18,6 +18,7 @@ Code to acompany the ICRA 2025 submission "A Platform for Visual Pose Estimation
 ### Installation instructions - Docker devcontainer
 #### Prerequisites
 - [Docker Desktop](https://docs.docker.com/desktop/setup/install/linux/)
+- [Docker apt install](https://docs.docker.com/engine/install/ubuntu/)
      Allow X11 connections to Docker by running this in a host Linux terminal:
      ```
      xhost +local:root
