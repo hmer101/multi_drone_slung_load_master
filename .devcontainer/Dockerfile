@@ -175,5 +175,7 @@ RUN apt-get update && apt-get install -y \
 RUN echo 'alias ws_build="colcon build --base-paths /multi_drone_slung_load_master/ws_ros2 --build-base /multi_drone_slung_load_master/ws_ros2/build --install-base /multi_drone_slung_load_master/ws_ros2/install"' >> ~/.bashrc
 RUN echo 'alias zenoh_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/tools/zenoh_gcs.sh"' >> ~/.bashrc
 
-RUN echo 'alias sim_slung="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_start.sh"' >> ~/.bashrc
+RUN echo 'alias slung_sim="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_slung_sitl_gz.sh"' >> ~/.bashrc
+RUN echo 'alias slung_nodes="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_nodes.sh"' >> ~/.bashrc
+RUN echo 'alias slung_end="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_end.sh"' >> ~/.bashrc
 

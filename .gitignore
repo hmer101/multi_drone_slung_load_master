@@ -166,6 +166,7 @@ ws_ros2/build/
 ws_ros2/install/
 ws_ros2/log/
 
+log/
 data/
 
 # Authentication files
