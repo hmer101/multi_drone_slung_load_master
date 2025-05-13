@@ -25,7 +25,8 @@
           "ms-vscode-remote.remote-containers"
         ]
       }
-    }//,
+    }//
 
-    //"postCreateCommand": "bash -c 'cd /multi_drone_slung_load_master && source ./setup.sh'" 
+    //"postCreateCommand": "bash -c 'cd /multi_drone_slung_load_master && source ./setup.sh'"
+    //"postCreateCommand": "python3 -m pip install --upgrade pip && pip install -r requirements.txt'" 
 }

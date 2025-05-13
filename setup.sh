@@ -68,7 +68,10 @@ colcon build --packages-skip px4_msgs
 ##############
 ### PYTHON ###
 ##############
-#print_stage "Stage 4: Python setup"
+print_stage "Stage 4: Python setup"
+
+# Install Python dependencies (note this has to happen here rather than in the Dockerfile as the above setup add required python package sources)
+pip install -r /multi_drone_slung_load_master/requirements.txt
 
 
 ##############
@@ -81,3 +84,5 @@ cd /multi_drone_slung_load_master/repos/PX4-Autopilot/
 make px4_sitl gz_x500 # simulation
 
 # make px4_fmu-v6x_default # Hardware
+
+
