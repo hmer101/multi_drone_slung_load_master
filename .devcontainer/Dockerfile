@@ -3,6 +3,8 @@ FROM osrf/ros:humble-desktop
 ##############
 ### SYSTEM ###
 ##############
+# Create working directory
+WORKDIR /workspace_docker_build 
 
 # Add ubuntu user with same UID and GID as your host system, if it doesn't already exist
 # Since Ubuntu 24.04, a non-root user is created by default with the name vscode and UID=1000
@@ -29,8 +31,7 @@ RUN sudo usermod --append --groups video $USERNAME
 RUN sudo apt-get update && \
     sudo apt upgrade -y && \
     sudo apt install -y git && \
-    sudo apt-get install -y nano
-
+    sudo apt-get install -y nano tmux
 
 # Ensure root user
 USER root
@@ -117,15 +118,53 @@ RUN apt install -y ros-humble-rmw-cyclonedds-cpp && \
     echo '# Source ros distro' >> ~/.bashrc && \
     echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc
 
+# Add ros2 gz bridge
+RUN apt-get update && apt-get install -y curl gnupg lsb-release \
+ && echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list \
+ && curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | apt-key add - \
+ && apt-get update \
+ && apt-get install -y ros-humble-ros-gz \
+ && rm -rf /var/lib/apt/lists/*
+
 
 ### ZENOH
-####################
 RUN apt update && apt install -y unzip
 
 RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc
 RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
 RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
 RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
+
+
+##############
+### PYTHON ###
+##############
+# Install Python dependencies
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+    #python3-venv \
+
+# Set Python 3 as the default python
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3 1
+
+# Set up a virtual environment
+#RUN python3 -m venv /.venv
+
+# Install requirements. This is done in setup as ROS setup gives sources for some of the required packages
+# COPY requirements.txt .
+# RUN pip3 install -r requirements.txt
+
+
+##############
+### GPU DRIVERS ##
+# (update 570 to correct version for your GPU - check in `additional drivers' on your host system)
+##############
+RUN apt-get update && apt-get install -y \
+    libgl1-mesa-glx \
+    libgl1-mesa-dri \
+    libnvidia-gl-570
 
 
 ##############
@@ -138,29 +177,3 @@ RUN echo 'alias zenoh_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh
 
 RUN echo 'alias sim_slung="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_start.sh"' >> ~/.bashrc
 
-
-##############
-### GPU DRIVERS ##
-# (update 570 to correct version for your GPU - check in `additional drivers' on your host system)
-##############
-RUN apt-get update && apt-get install -y \
-    libgl1-mesa-glx \
-    libgl1-mesa-dri \
-    libnvidia-gl-570
-
-#### TO MOVE EARLIER
-RUN apt-get install -y tmux
-
-
-# Add ros2 gz bridge
-RUN apt-get update && apt-get install -y curl gnupg lsb-release \
- && echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list \
- && curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | apt-key add - \
- && apt-get update \
- && apt-get install -y ros-humble-ros-gz \
- && rm -rf /var/lib/apt/lists/*
-
- # Install python requirements
-RUN sudo apt-get update && \
-    sudo apt-get install -y python3-pip && \
-    pip3 install -r /multi_drone_slung_load_master/requirements.txt
