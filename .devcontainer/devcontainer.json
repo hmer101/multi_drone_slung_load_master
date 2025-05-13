@@ -25,5 +25,7 @@
           "ms-vscode-remote.remote-containers"
         ]
       }
-    } 
+    }//,
+
+    //"postCreateCommand": "bash -c 'cd /multi_drone_slung_load_master && source ./setup.sh'" 
 }
