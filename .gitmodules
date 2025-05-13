@@ -22,3 +22,6 @@
 [submodule "repos/drone_offboard_computer"]
 	path = repos/drone_offboard_computer
 	url = https://github.com/hmer101/drone_offboard_computer.git
+[submodule "ws_ros2/src/multi_drone_slung_load_cpp"]
+	path = ws_ros2/src/multi_drone_slung_load_cpp
+	url = https://github.com/hmer101/multi_drone_slung_load_cpp.git
