@@ -96,9 +96,9 @@ RUN cat /root/token_balena.txt | balena login --token && rm /root/token_balena.t
 ##############
 
 # Source the ROS setup file
-RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc
+#RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
-RUN echo "source ./ws_ros2/install/setup.bash" >> ~/.bashrc
+RUN echo "source /multi_drone_slung_load_master/ws_ros2/install/setup.bash" >> ~/.bashrc
 
 
 # Install cycloneDDS
@@ -133,7 +133,10 @@ RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
 ##############
 
 # Add aliases to .bashrc
-RUN echo 'alias zenoh_gcs="bash /env_drone_dev/ws_ros2/src/zenoh_vendor/tools/zenoh_gcs.sh"' >> ~/.bashrc
+RUN echo 'alias ws_build="colcon build --base-paths /multi_drone_slung_load_master/ws_ros2 --build-base /multi_drone_slung_load_master/ws_ros2/build --install-base /multi_drone_slung_load_master/ws_ros2/install"' >> ~/.bashrc
+RUN echo 'alias zenoh_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/tools/zenoh_gcs.sh"' >> ~/.bashrc
+
+RUN echo 'alias sim_slung="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_start.sh"' >> ~/.bashrc
 
 
 ##############
@@ -144,3 +147,20 @@ RUN apt-get update && apt-get install -y \
     libgl1-mesa-glx \
     libgl1-mesa-dri \
     libnvidia-gl-570
+
+#### TO MOVE EARLIER
+RUN apt-get install -y tmux
+
+
+# Add ros2 gz bridge
+RUN apt-get update && apt-get install -y curl gnupg lsb-release \
+ && echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list \
+ && curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | apt-key add - \
+ && apt-get update \
+ && apt-get install -y ros-humble-ros-gz \
+ && rm -rf /var/lib/apt/lists/*
+
+ # Install python requirements
+RUN sudo apt-get update && \
+    sudo apt-get install -y python3-pip && \
+    pip3 install -r /multi_drone_slung_load_master/requirements.txt
