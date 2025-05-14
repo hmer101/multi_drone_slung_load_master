@@ -104,35 +104,35 @@ RUN echo "source /multi_drone_slung_load_master/ws_ros2/install/setup.bash" >> ~
 
 # Install cycloneDDS
 ### Install and configure cyclonedds 
-RUN apt install -y ros-humble-rmw-cyclonedds-cpp && \
-    echo >> ~/.bashrc && \
-    echo '# ROS2 RTPS network' >> ~/.bashrc && \
-    #echo 'export ROS_DOMAIN_ID=10' >> ~/.bashrc && \
-    #echo 'export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp' >> ~/.bashrc && \
-    #echo 'export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET' >> ~/.bashrc && \
-    #echo 'export CYCLONEDDS_URI="<CycloneDDS><Domain><General><NetworkInterfaceAddress>wlo1</NetworkInterfaceAddress></General></Domain></CycloneDDS>"' >> ~/.bashrc && \
-    echo >> ~/.bashrc && \
-    echo '# Path to library for cyclonedds' >> ~/.bashrc && \
-    echo 'export LD_LIBRARY_PATH=/opt/ros/humble/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH' >> ~/.bashrc && \
-    echo >> ~/.bashrc && \
-    echo '# Source ros distro' >> ~/.bashrc && \
-    echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc
+# RUN apt install -y ros-humble-rmw-cyclonedds-cpp && \
+#     echo >> ~/.bashrc && \
+#     echo '# ROS2 RTPS network' >> ~/.bashrc && \
+#     #echo 'export ROS_DOMAIN_ID=10' >> ~/.bashrc && \
+#     #echo 'export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp' >> ~/.bashrc && \
+#     #echo 'export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET' >> ~/.bashrc && \
+#     #echo 'export CYCLONEDDS_URI="<CycloneDDS><Domain><General><NetworkInterfaceAddress>wlo1</NetworkInterfaceAddress></General></Domain></CycloneDDS>"' >> ~/.bashrc && \
+#     echo >> ~/.bashrc && \
+#     echo '# Path to library for cyclonedds' >> ~/.bashrc && \
+#     echo 'export LD_LIBRARY_PATH=/opt/ros/humble/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH' >> ~/.bashrc && \
+#     echo >> ~/.bashrc && \
+#     echo '# Source ros distro' >> ~/.bashrc && \
+#     echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc
 
-# Add ros2 gz bridge
-RUN apt-get update && apt-get install -y curl gnupg lsb-release \
- && echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list \
- && curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | apt-key add - \
- && apt-get update \
- && apt-get install -y ros-humble-ros-gz \
- && rm -rf /var/lib/apt/lists/*
+# Add ros2 gz bridge (NO LONGER NEEDED - done from source instead)
+# RUN apt-get update && apt-get install -y curl gnupg lsb-release \
+#  && echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list \
+#  && curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | apt-key add - \
+#  && apt-get update \
+#  && apt-get install -y ros-humble-ros-gz \
+#  && rm -rf /var/lib/apt/lists/*
 
 
 ### ZENOH
 RUN apt update && apt install -y unzip
 
-RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc
-RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
-RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
+# RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc
+# RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
+# RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
 RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
 
 
@@ -179,3 +179,41 @@ RUN echo 'alias slung_sim="bash /multi_drone_slung_load_master/ws_ros2/src/multi
 RUN echo 'alias slung_nodes="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_nodes.sh"' >> ~/.bashrc
 RUN echo 'alias slung_end="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_end.sh"' >> ~/.bashrc
 
+
+
+
+
+RUN echo "export GZ_VERSION=garden" >> ~/.bashrc
+
+
+##############
+### QGC ##
+##############
+
+# Install necessary packages and remove modemmanager
+RUN apt-get update && apt-get install -y \
+    gstreamer1.0-plugins-bad \
+    gstreamer1.0-libav \
+    gstreamer1.0-gl \
+    libfuse2 \
+    libxcb-xinerama0 \
+    libxkbcommon-x11-0 \
+    libxcb-cursor-dev \
+    && apt-get remove -y modemmanager \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install dependencies required to run AppImages (adjust as needed)
+RUN apt-get update && apt-get install -y \
+    libfuse2 \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+# Download the AppImage
+RUN wget https://d176tv9ibo4jno.cloudfront.net/latest/QGroundControl.AppImage -O QGroundControl.AppImage
+
+# Make it executable
+RUN chmod +x QGroundControl.AppImage
+
+# Add an alias
+RUN echo 'alias qgc="bash /multi_drone_slung_load_master/run_qgc.sh"' >> /root/.bashrc
