@@ -133,7 +133,7 @@ RUN apt update && apt install -y unzip
 # RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc
 # RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
 # RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
-RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
+#RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
 
 
 ##############
@@ -206,6 +206,7 @@ RUN apt-get update && apt-get install -y \
 # Install dependencies required to run AppImages (adjust as needed)
 RUN apt-get update && apt-get install -y \
     libfuse2 \
+    fuse \
     wget \
     && rm -rf /var/lib/apt/lists/*
 

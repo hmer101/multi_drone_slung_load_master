@@ -38,8 +38,8 @@ mkdir build
 cd build
 cmake ..
 make
-sudo make install
-sudo ldconfig /usr/local/lib/
+make install #sudo
+ldconfig /usr/local/lib/ #sudo
 
 
 ##############
