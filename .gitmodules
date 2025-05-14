@@ -25,3 +25,6 @@
 [submodule "ws_ros2/src/multi_drone_slung_load_cpp"]
 	path = ws_ros2/src/multi_drone_slung_load_cpp
 	url = https://github.com/hmer101/multi_drone_slung_load_cpp.git
+[submodule "ws_ros2/src/ros_gz"]
+	path = ws_ros2/src/ros_gz
+	url = https://github.com/hmer101/ros_gz.git
