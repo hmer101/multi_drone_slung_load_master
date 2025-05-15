@@ -103,8 +103,9 @@ RUN echo "source /multi_drone_slung_load_master/ws_ros2/install/setup.bash" >> ~
 
 
 # Install cycloneDDS
-### Install and configure cyclonedds 
-# RUN apt install -y ros-humble-rmw-cyclonedds-cpp && \
+### Install and configure cyclonedds - install required for building gz bridge
+RUN apt install -y ros-humble-rmw-cyclonedds-cpp
+#&& \
 #     echo >> ~/.bashrc && \
 #     echo '# ROS2 RTPS network' >> ~/.bashrc && \
 #     #echo 'export ROS_DOMAIN_ID=10' >> ~/.bashrc && \
@@ -129,6 +130,7 @@ RUN echo "source /multi_drone_slung_load_master/ws_ros2/install/setup.bash" >> ~
 
 ### ZENOH
 RUN apt update && apt install -y unzip
+RUN echo "export RMW_IMPLEMENTATION=rmw_fastrtps_cpp" >> ~/.bashrc
 
 # RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc
 # RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
