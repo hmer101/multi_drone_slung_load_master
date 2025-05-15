@@ -220,3 +220,9 @@ RUN chmod +x QGroundControl.AppImage
 
 # Add an alias
 RUN echo 'alias qgc="bash /multi_drone_slung_load_master/run_qgc.sh"' >> /root/.bashrc
+
+# For rqt_graph 
+RUN apt update && apt install -y graphviz
+
+# For building PX4 firmware for 6X
+RUN apt update && apt install -y gcc-arm-none-eabi

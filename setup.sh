@@ -29,6 +29,17 @@ git submodule update --init --recursive
 
 
 ##############
+### UPDATE PX4 MSGS TO MATCH ###
+##############
+# Copy of px4_msgs
+# rm -f /multi_drone_slung_load_master/ws_ros2/src/px4_msgs/msg/*.msg
+# rm -f /multi_drone_slung_load_master/ws_ros2/src/px4_msgs/srv/*.srv
+# cp /multi_drone_slung_load_master/repos/PX4-Autopilot/msg/*.msg /multi_drone_slung_load_master/ws_ros2/src/px4_msgs/msg/
+# cp /multi_drone_slung_load_master/repos/PX4-Autopilot/msg/versioned/*.msg /multi_drone_slung_load_master/ws_ros2/src/px4_msgs/msg/
+# cp /multi_drone_slung_load_master/repos/PX4-Autopilot/srv/*.srv /multi_drone_slung_load_master/ws_ros2/src/px4_msgs/srv/
+
+
+##############
 ### BUILD ROS2 WORKSPACE ###
 ##############
 print_stage "Stage 2: ROS2 workspace setup"
@@ -97,3 +108,5 @@ print_stage "Stage 4: PX4 setup"
 make px4_sitl gz_x500 # simulation
 
 # make px4_fmu-v6x_default # Hardware
+
+
