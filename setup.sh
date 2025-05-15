@@ -29,23 +29,9 @@ git submodule update --init --recursive
 
 
 ##############
-### Micro-XRCE-DDS-Agent ###
-##############
-print_stage "Stage 2: Micro-XRCE-DDS-Agent setup"
-
-cd /multi_drone_slung_load_master/repos/Micro-XRCE-DDS-Agent
-mkdir build
-cd build
-cmake ..
-make
-make install #sudo
-ldconfig /usr/local/lib/ #sudo
-
-
-##############
 ### BUILD ROS2 WORKSPACE ###
 ##############
-print_stage "Stage 3: ROS2 workspace setup"
+print_stage "Stage 2: ROS2 workspace setup"
 
 # Build first part of workspace (ensures that a funcitoning colcon workspace is created before making frame transforms)
 cd /multi_drone_slung_load_master/ws_ros2/
@@ -60,6 +46,10 @@ cmake .. && \
 make && \
 cp frame_transforms.cpython-310-x86_64-linux-gnu.so ../../frame_transforms.so
 
+# Get dependencies for gz_bridge
+cd /multi_drone_slung_load_master/ws_ros2/src
+rosdep install -r --from-paths src -i -y --rosdistro humble
+
 # Build second part of workspace
 cd /multi_drone_slung_load_master/ws_ros2/
 colcon build --packages-skip px4_msgs
@@ -68,21 +58,42 @@ colcon build --packages-skip px4_msgs
 ##############
 ### PYTHON ###
 ##############
-print_stage "Stage 4: Python setup"
+print_stage "Stage 3: Python setup"
 
 # Install Python dependencies (note this has to happen here rather than in the Dockerfile as the above setup add required python package sources)
 pip install -r /multi_drone_slung_load_master/requirements.txt
 
 
 ##############
-### PX4 ###
+### PX4 1 ###
 ##############
-print_stage "Stage 5: PX4 setup"
+print_stage "Stage 4: PX4 setup script"
 
 bash /multi_drone_slung_load_master/repos/PX4-Autopilot/Tools/setup/ubuntu.sh
+
+
+##############
+### Micro-XRCE-DDS-Agent ###
+##############
+print_stage "Stage 5: Micro-XRCE-DDS-Agent setup"
+
+cd /multi_drone_slung_load_master/repos/Micro-XRCE-DDS-Agent
+mkdir build
+cd build
+cmake ..
+make
+make install #sudo
+ldconfig /usr/local/lib/ #sudo
+
+
+##############
+### PX4 2 ###
+##############
+print_stage "Stage 6: PX4 build" # NOTE: Not yet tested having this after the Micro-XRCE-DDS-Agent build
+
 cd /multi_drone_slung_load_master/repos/PX4-Autopilot/
+print_stage "Stage 4: PX4 setup"
+
 make px4_sitl gz_x500 # simulation
 
 # make px4_fmu-v6x_default # Hardware
-
-
