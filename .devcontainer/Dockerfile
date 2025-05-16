@@ -181,9 +181,9 @@ RUN echo 'alias slung_sim="bash /multi_drone_slung_load_master/ws_ros2/src/multi
 RUN echo 'alias slung_nodes="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_nodes.sh"' >> ~/.bashrc
 RUN echo 'alias slung_end="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_end.sh"' >> ~/.bashrc
 
-
-
-
+RUN echo 'alias phys_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_gcs.sh"' >> ~/.bashrc
+RUN echo 'alias phys_load="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_load.sh"' >> ~/.bashrc
+RUN echo 'alias phys_drone="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_drone.sh"' >> ~/.bashrc
 
 RUN echo "export GZ_VERSION=garden" >> ~/.bashrc
 
