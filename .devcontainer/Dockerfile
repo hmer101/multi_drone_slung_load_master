@@ -43,7 +43,13 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y \
     curl \
     unzip \
+    gcc-arm-none-eabi \
+    graphviz \
     && rm -rf /var/lib/apt/lists/*
+
+# gcc-arm-none-eabi - for PX4 firmware build
+# graphviz - for rqt_graph 
+
 
 ##############
 ### GITHUB ###
@@ -91,20 +97,58 @@ COPY .auth/token_balena.txt /root/token_balena.txt
 RUN cat /root/token_balena.txt | balena login --token && rm /root/token_balena.txt
 
 
+##############
+### QGC ##
+##############
+
+# Install necessary packages and remove modemmanager
+RUN apt-get update && apt-get install -y \
+    gstreamer1.0-plugins-bad \
+    gstreamer1.0-libav \
+    gstreamer1.0-gl \
+    libfuse2 \
+    libxcb-xinerama0 \
+    libxkbcommon-x11-0 \
+    libxcb-cursor-dev \
+    && apt-get remove -y modemmanager \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install dependencies required to run AppImages (adjust as needed)
+RUN apt-get update && apt-get install -y \
+    libfuse2 \
+    fuse \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+# Download the AppImage
+RUN wget https://d176tv9ibo4jno.cloudfront.net/latest/QGroundControl.AppImage -O QGroundControl.AppImage
+
+# Make it executable
+RUN chmod +x QGroundControl.AppImage
+
 
 ##############
 ### ROS2 ###
 ##############
 
 # Source the ROS setup file
-#RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 RUN echo "source /multi_drone_slung_load_master/ws_ros2/install/setup.bash" >> ~/.bashrc
 
+RUN echo "export GZ_VERSION=garden" >> ~/.bashrc
 
 # Install cycloneDDS
 ### Install and configure cyclonedds - install required for building gz bridge
-RUN apt install -y ros-humble-rmw-cyclonedds-cpp
+
+RUN apt-get update && apt-get install -y curl gnupg lsb-release
+
+RUN curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key | apt-key add - \
+ && echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" | tee /etc/apt/sources.list.d/ros2-latest.list
+
+RUN apt-get update && apt-get install -y ros-humble-rmw-cyclonedds-cpp
+
+#RUN apt install -y ros-humble-rmw-cyclonedds-cpp
 #&& \
 #     echo >> ~/.bashrc && \
 #     echo '# ROS2 RTPS network' >> ~/.bashrc && \
@@ -174,6 +218,8 @@ RUN apt-get update && apt-get install -y \
 ##############
 
 # Add aliases to .bashrc
+RUN echo 'alias qgc="bash /multi_drone_slung_load_master/run_qgc.sh"' >> /root/.bashrc
+
 RUN echo 'alias ws_build="colcon build --base-paths /multi_drone_slung_load_master/ws_ros2 --build-base /multi_drone_slung_load_master/ws_ros2/build --install-base /multi_drone_slung_load_master/ws_ros2/install"' >> ~/.bashrc
 RUN echo 'alias zenoh_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/tools/zenoh_gcs.sh"' >> ~/.bashrc
 
@@ -185,44 +231,3 @@ RUN echo 'alias phys_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/multi_
 RUN echo 'alias phys_load="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_load.sh"' >> ~/.bashrc
 RUN echo 'alias phys_drone="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_drone.sh"' >> ~/.bashrc
 
-RUN echo "export GZ_VERSION=garden" >> ~/.bashrc
-
-
-##############
-### QGC ##
-##############
-
-# Install necessary packages and remove modemmanager
-RUN apt-get update && apt-get install -y \
-    gstreamer1.0-plugins-bad \
-    gstreamer1.0-libav \
-    gstreamer1.0-gl \
-    libfuse2 \
-    libxcb-xinerama0 \
-    libxkbcommon-x11-0 \
-    libxcb-cursor-dev \
-    && apt-get remove -y modemmanager \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install dependencies required to run AppImages (adjust as needed)
-RUN apt-get update && apt-get install -y \
-    libfuse2 \
-    fuse \
-    wget \
-    && rm -rf /var/lib/apt/lists/*
-
-# Download the AppImage
-RUN wget https://d176tv9ibo4jno.cloudfront.net/latest/QGroundControl.AppImage -O QGroundControl.AppImage
-
-# Make it executable
-RUN chmod +x QGroundControl.AppImage
-
-# Add an alias
-RUN echo 'alias qgc="bash /multi_drone_slung_load_master/run_qgc.sh"' >> /root/.bashrc
-
-# For rqt_graph 
-RUN apt update && apt install -y graphviz
-
-# For building PX4 firmware for 6X
-RUN apt update && apt install -y gcc-arm-none-eabi
