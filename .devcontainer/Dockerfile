@@ -146,18 +146,18 @@ RUN apt-get update && apt-get install -y curl gnupg lsb-release
 RUN curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key | apt-key add - \
  && echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" | tee /etc/apt/sources.list.d/ros2-latest.list
 
-RUN apt-get update && apt-get install -y ros-humble-rmw-cyclonedds-cpp
+#RUN apt-get update && apt-get install -y ros-humble-rmw-cyclonedds-cpp
 
-RUN apt install -y ros-humble-rmw-cyclonedds-cpp && \
-    # echo >> ~/.bashrc && \
-    # echo '# Path to library for cyclonedds' >> ~/.bashrc && \
-    # echo 'export LD_LIBRARY_PATH=/opt/ros/humble/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH' >> ~/.bashrc && \
-    # echo >> ~/.bashrc && \
+RUN apt-get install -y ros-humble-rmw-cyclonedds-cpp && \
+    echo >> ~/.bashrc && \
+    echo '# Path to library for cyclonedds' >> ~/.bashrc && \
+    echo 'export LD_LIBRARY_PATH=/opt/ros/humble/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH' >> ~/.bashrc && \
+    echo >> ~/.bashrc
 
 
 ### ZENOH
-RUN apt update && apt install -y unzip
-RUN echo "export RMW_IMPLEMENTATION=rmw_fastrtps_cpp" >> ~/.bashrc
+RUN apt-get update && apt install -y unzip
+#RUN echo "export RMW_IMPLEMENTATION=rmw_fastrtps_cpp" >> ~/.bashrc
 
 RUN echo '# ROS2 RTPS network' >> ~/.bashrc
 RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc 
