@@ -148,39 +148,27 @@ RUN curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key | a
 
 RUN apt-get update && apt-get install -y ros-humble-rmw-cyclonedds-cpp
 
-#RUN apt install -y ros-humble-rmw-cyclonedds-cpp
-#&& \
-#     echo >> ~/.bashrc && \
-#     echo '# ROS2 RTPS network' >> ~/.bashrc && \
-#     #echo 'export ROS_DOMAIN_ID=10' >> ~/.bashrc && \
-#     #echo 'export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp' >> ~/.bashrc && \
-#     #echo 'export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET' >> ~/.bashrc && \
-#     #echo 'export CYCLONEDDS_URI="<CycloneDDS><Domain><General><NetworkInterfaceAddress>wlo1</NetworkInterfaceAddress></General></Domain></CycloneDDS>"' >> ~/.bashrc && \
-#     echo >> ~/.bashrc && \
-#     echo '# Path to library for cyclonedds' >> ~/.bashrc && \
-#     echo 'export LD_LIBRARY_PATH=/opt/ros/humble/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH' >> ~/.bashrc && \
-#     echo >> ~/.bashrc && \
-#     echo '# Source ros distro' >> ~/.bashrc && \
-#     echo 'source /opt/ros/humble/setup.bash' >> ~/.bashrc
-
-# Add ros2 gz bridge (NO LONGER NEEDED - done from source instead)
-# RUN apt-get update && apt-get install -y curl gnupg lsb-release \
-#  && echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2-latest.list \
-#  && curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | apt-key add - \
-#  && apt-get update \
-#  && apt-get install -y ros-humble-ros-gz \
-#  && rm -rf /var/lib/apt/lists/*
+RUN apt install -y ros-humble-rmw-cyclonedds-cpp && \
+    # echo >> ~/.bashrc && \
+    # echo '# Path to library for cyclonedds' >> ~/.bashrc && \
+    # echo 'export LD_LIBRARY_PATH=/opt/ros/humble/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH' >> ~/.bashrc && \
+    # echo >> ~/.bashrc && \
 
 
 ### ZENOH
 RUN apt update && apt install -y unzip
 RUN echo "export RMW_IMPLEMENTATION=rmw_fastrtps_cpp" >> ~/.bashrc
 
-# RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc
+RUN echo '# ROS2 RTPS network' >> ~/.bashrc
+RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc 
 # RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
-# RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
-#RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
+RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
+RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
 
+#echo 'export CYCLONEDDS_URI="<CycloneDDS><Domain><General><NetworkInterfaceAddress>wlo1</NetworkInterfaceAddress></General></Domain></CycloneDDS>"' >> ~/.bashrc && \
+#RUN echo 'export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET' >> ~/.bashrc
+
+#RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 
 ##############
 ### PYTHON ###
@@ -231,3 +219,7 @@ RUN echo 'alias phys_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/multi_
 RUN echo 'alias phys_load="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_load.sh"' >> ~/.bashrc
 RUN echo 'alias phys_drone="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_drone.sh"' >> ~/.bashrc
 
+
+
+# Rosdep update
+#RUN rosdep update
