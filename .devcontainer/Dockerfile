@@ -45,10 +45,13 @@ RUN apt-get update && apt-get install -y \
     unzip \
     gcc-arm-none-eabi \
     graphviz \
+    iproute2 \
+    iputils-ping \
     && rm -rf /var/lib/apt/lists/*
 
 # gcc-arm-none-eabi - for PX4 firmware build
 # graphviz - for rqt_graph 
+# iproute2 and iputils - for ip command and ping
 
 
 ##############
@@ -232,7 +235,3 @@ RUN echo 'alias edit_bashrc="nano /root/.bashrc"' >> ~/.bashrc
 
 # Rosdep update
 #RUN rosdep update
-
-
-# apt update
-# apt install net-tools
