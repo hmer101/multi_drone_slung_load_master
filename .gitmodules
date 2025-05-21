@@ -28,3 +28,6 @@
 [submodule "ws_ros2/src/ros_gz"]
 	path = ws_ros2/src/ros_gz
 	url = https://github.com/hmer101/ros_gz.git
+[submodule "ws_ros2/src/zenoh_vendor"]
+	path = ws_ros2/src/zenoh_vendor
+	url = https://github.com/hmer101/zenoh_vendor.git
