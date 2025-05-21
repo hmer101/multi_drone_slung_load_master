@@ -221,6 +221,8 @@ RUN echo 'alias qgc="bash /multi_drone_slung_load_master/run_qgc.sh"' >> /root/.
 
 RUN echo 'alias ws_build="colcon build --base-paths /multi_drone_slung_load_master/ws_ros2 --build-base /multi_drone_slung_load_master/ws_ros2/build --install-base /multi_drone_slung_load_master/ws_ros2/install"' >> ~/.bashrc
 RUN echo 'alias zenoh_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/tools/zenoh_gcs.sh"' >> ~/.bashrc
+RUN echo 'alias zenoh_desktop="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/tools/zenoh_desktop.sh"' >> ~/.bashrc
+RUN echo 'alias zenoh_laptop="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/tools/zenoh_laptop.sh"' >> ~/.bashrc
 
 RUN echo 'alias slung_sim="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_slung_sitl_gz.sh"' >> ~/.bashrc
 RUN echo 'alias slung_nodes="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_nodes.sh"' >> ~/.bashrc
