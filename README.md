@@ -56,8 +56,9 @@ The deveopment environment is now set up and built so code can be run in the env
 - Gazebo GUI not appearing. Must run 'xhost +local:root' on host machine on every restart.
 
 When using CycloneDDS:
-- "failed to run multicast on lo" or similar. Look in setup.sh and run the commands around line 79 to address this.
-- Drones getting stuck waiting for flags to be set before takeoff. This is due to weird node and topic discovery problems in Cyclone. (Fastrtps is better for simulation). Restart VSCode (shouldn't have to rebuild container) and this might be better 
+- "failed to run multicast on lo" or similar -> Look in setup.sh and run the commands around line 79 to address this.
+- Drones getting stuck waiting for flags to be set before takeoff -> This is due to weird node and topic discovery problems in Cyclone. (Fastrtps is better for simulation). Restart VSCode (shouldn't have to rebuild container) and this might be better 
+- Topics aren't coming through a particular interface robustly -> Change the NetworkInterface in the cyclonedds.xml file to the interface that you would like to use (e.g. the ethernet interface) 
 
 ### Installation instructions - source
 #### Prerequisites
