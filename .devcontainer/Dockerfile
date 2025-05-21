@@ -155,21 +155,6 @@ RUN apt-get install -y ros-humble-rmw-cyclonedds-cpp && \
     echo >> ~/.bashrc
 
 
-### ZENOH
-RUN apt-get update && apt install -y unzip
-#RUN echo "export RMW_IMPLEMENTATION=rmw_fastrtps_cpp" >> ~/.bashrc
-
-RUN echo '# ROS2 RTPS network' >> ~/.bashrc
-RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc 
-# RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
-RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
-RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
-
-#echo 'export CYCLONEDDS_URI="<CycloneDDS><Domain><General><NetworkInterfaceAddress>wlo1</NetworkInterfaceAddress></General></Domain></CycloneDDS>"' >> ~/.bashrc && \
-#RUN echo 'export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET' >> ~/.bashrc
-
-#RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
-
 ##############
 ### PYTHON ###
 ##############
@@ -201,6 +186,29 @@ RUN apt-get update && apt-get install -y \
     libnvidia-gl-570
 
 
+
+##############
+### ROS2 2 ###
+##############
+
+### ZENOH
+#RUN apt-get update && apt install -y unzip
+#RUN echo "export RMW_IMPLEMENTATION=rmw_fastrtps_cpp" >> ~/.bashrc
+
+RUN echo '# ROS2 RTPS network' >> ~/.bashrc
+RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc 
+# RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
+RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
+RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
+
+#RUN echo 'export CYCLONEDDS_URI=file:///multi_drone_slung_load_master/cyclonedds.xml' >> ~/.bashrc
+
+#echo 'export CYCLONEDDS_URI="<CycloneDDS><Domain><General><NetworkInterfaceAddress>wlo1</NetworkInterfaceAddress></General></Domain></CycloneDDS>"' >> ~/.bashrc && \
+#RUN echo 'export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET' >> ~/.bashrc
+
+#RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+
+
 ##############
 ### ALIASES ##
 ##############
@@ -219,7 +227,12 @@ RUN echo 'alias phys_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/multi_
 RUN echo 'alias phys_load="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_load.sh"' >> ~/.bashrc
 RUN echo 'alias phys_drone="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_drone.sh"' >> ~/.bashrc
 
+RUN echo 'alias edit_bashrc="nano /root/.bashrc"' >> ~/.bashrc
 
 
 # Rosdep update
 #RUN rosdep update
+
+
+# apt update
+# apt install net-tools
