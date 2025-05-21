@@ -4,9 +4,10 @@
             <!-- <DontRoute>true</DontRoute> -->  <!-- Prevents sending messages from one network interface to another -->
             <Interfaces>
                 <!-- <NetworkInterface autodetermine="true" priority="default" multicast="default" /> -->
-                <NetworkInterface name="enp6s0" multicast="true" /> <!-- Desktop (in Bilab) ethernet interface-->
-                <!-- <NetworkInterface name="enx000ec6bf798d" multicast="true" />  -->
+                <!-- Desktop (in Bilab) ethernet interface-->
+                <!-- <NetworkInterface name="enp6s0" multicast="true" />  -->
                 <!-- Harvey's latptop's ethernet interface -->
+                <!-- <NetworkInterface name="enx000ec6bf798d" multicast="true" />  -->
             </Interfaces>
             <!-- <Interfaces>
               <NetworkInterface name="usb0" />
