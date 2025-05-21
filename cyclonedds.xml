@@ -1,0 +1,20 @@
+<CycloneDDS>
+  <!-- <Domain>
+    <General>
+      <AllowMulticast>true</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>none</ParticipantIndex>
+    </Discovery>
+  </Domain> -->
+</CycloneDDS>
+
+<!-- 
+<General>
+<Interfaces>
+<NetworkInterface name="lo"/>
+</Interfaces> 
+</General>-->
+
+<!-- Note: this currently doesn't work! -->
+<!-- Note: cannot set NetworkInterface name="lo" with ROS2_LOCALHOST_ONLY. They both do similar things and setting this does it twice. Better to use ROS2_LOCALHOST_ONLY as the other method still causes issues-->

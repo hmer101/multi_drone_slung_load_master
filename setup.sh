@@ -72,6 +72,14 @@ rosdep install -r --from-paths src -i -y --rosdistro humble
 # Build second part of workspace
 colcon build --packages-skip px4_msgs
 
+# Make the cyclonedds.xml file readable by all users (required for ROS2 to read it)
+chmod 644 /multi_drone_slung_load_master/cyclonedds.xml
+
+# Manually enable multicast on the loopback interface (required for ROS2 to work with CycloneDDS)
+# Run this if a ros node says "failed to run multicast on lo" or similar
+# ifconfig lo multicast
+# route add -net 224.0.0.0 netmask 240.0.0.0 dev lo
+
 
 ##############
 ### PYTHON ###

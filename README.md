@@ -52,6 +52,13 @@ git submodule update --init --recursive
 
 The deveopment environment is now set up and built so code can be run in the environment as normal.
 
+#### Common errors
+- Gazebo GUI not appearing. Must run 'xhost +local:root' on host machine on every restart.
+
+When using CycloneDDS:
+- "failed to run multicast on lo" or similar. Look in setup.sh and run the commands around line 79 to address this.
+- Drones getting stuck waiting for flags to be set before takeoff. This is due to weird node and topic discovery problems in Cyclone. (Fastrtps is better for simulation). Restart VSCode (shouldn't have to rebuild container) and this might be better 
+
 ### Installation instructions - source
 #### Prerequisites
 - Ubuntu 22.04
