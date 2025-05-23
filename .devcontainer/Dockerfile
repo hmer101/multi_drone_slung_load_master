@@ -217,11 +217,11 @@ RUN apt-get update && \
 
 RUN echo '# ROS2 RTPS network' >> ~/.bashrc
 RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc 
-#RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
 RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
 RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
 
-#RUN echo 'export CYCLONEDDS_URI=file:///multi_drone_slung_load_master/cyclonedds.xml' >> ~/.bashrc
+RUN echo 'export CYCLONEDDS_URI=file:///multi_drone_slung_load_master/cyclonedds.xml' >> ~/.bashrc
+RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
 
 ##############
 ### ALIASES ##
