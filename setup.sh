@@ -91,7 +91,10 @@ print_stage "Stage 4: Python setup"
 # Install Python dependencies (note this has to happen here rather than in the Dockerfile as the above setup add required python package sources)
 pip install -r /multi_drone_slung_load_master/requirements.txt
 
-
+# Fix rqt_graph (attempted, not fied properly yet)
+# apt update
+# apt install graphviz
+# pip install pyparsing==2.4.7
 
 ##############
 ### Micro-XRCE-DDS-Agent ###
