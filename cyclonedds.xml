@@ -1,15 +1,66 @@
-<CycloneDDS>
- <Domain>
-     <General>
-         <Interfaces>
-             <!-- <NetworkInterface name="usb0"/> -->
-             <!-- For less traffic, force multicast usage on loopback even if not configured.         -->
-             <!-- All ROS Nodes and bridges must have this same config, otherwise they won't discover -->
-             <NetworkInterface address="127.0.0.1" multicast="true"/>
-         </Interfaces>
-         <!-- <DontRoute>true</DontRoute> -->
-     </General>
- </Domain>
+<CycloneDDS xmlns="https://cdds.io/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://cdds.io/config https://raw.githubusercontent.com/eclipse-cyclonedds/cyclonedds/master/etc/cyclonedds.xsd">
+    <Domain Id="10"> <!--"any"-->
+        <General>
+            <!-- <DontRoute>true</DontRoute> -->  <!-- Prevents sending messages from one network interface to another -->
+            <Interfaces>
+                <!-- <NetworkInterface autodetermine="true" priority="default" multicast="default" /> -->
+                <!-- Desktop (in Bilab) ethernet interface-->
+                <!-- <NetworkInterface name="enp6s0" multicast="true" />  -->
+                <!-- Harvey's latptop's ethernet interface -->
+                <!-- <NetworkInterface name="enx000ec6bf798d" multicast="true" />  -->
+            </Interfaces>
+            <!-- <Interfaces>
+              <NetworkInterface name="usb0" />
+              <NetworkInterface name="wlan0" />
+            </Interfaces> -->
+            <AllowMulticast>true</AllowMulticast> <!-- default -->
+            <EnableMulticastLoopback>true</EnableMulticastLoopback>
+            <MaxMessageSize>65500B</MaxMessageSize>
+        </General>
+        <Discovery>
+            <EnableTopicDiscoveryEndpoints>true</EnableTopicDiscoveryEndpoints>
+            <!-- <ParticipantIndex>0</ParticipantIndex> -->
+            <!-- Note: Don't need to subscribe to self but doesn't seem to cause issues-->
+            <!-- Note: topics not from these peers will still appear when using `ros2 topic list', but you will not be able to echo it-->
+            <!-- <Peers> 
+                <Peer Address='${IP_ADDR_DRONE1}'/>
+                <Peer Address='${IP_ADDR_DRONE2}'/>
+                <Peer Address='${IP_ADDR_DRONE3}'/>
+                <Peer Address='${IP_ADDR_LOAD1}'/>
+                <Peer Address='${IP_ADDR_MOCAP}'/>
+            </Peers> -->
+        </Discovery>
+        <!-- <Internal>
+            <Watermarks>
+                <WhcHigh>500kB</WhcHigh>
+            </Watermarks>
+        </Internal>
+        <Tracing>
+            <Verbosity>config</Verbosity>
+            <OutputFile>cdds.log.${CYCLONEDDS_PID}</OutputFile>
+        </Tracing> -->
+    </Domain>
 </CycloneDDS>
 
-<!-- Note: <NetworkInterface address="127.0.0.1" multicast="true"/> selects the loopback interface and so cannot be used at the same time as ROS_LOCALHOST_ONLY which does the same thing-->
+
+
+<!-- <CycloneDDS>
+  <Domain>
+    <General>
+      <AllowMulticast>true</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>none</ParticipantIndex>
+    </Discovery>
+  </Domain>
+</CycloneDDS> -->
+
+<!-- 
+<General>
+<Interfaces>
+<NetworkInterface name="lo"/>
+</Interfaces> 
+</General>-->
+
+<!-- Note: this currently doesn't work! -->
+<!-- Note: cannot set NetworkInterface name="lo" with ROS2_LOCALHOST_ONLY. They both do similar things and setting this does it twice. Better to use ROS2_LOCALHOST_ONLY as the other method still causes issues-->
