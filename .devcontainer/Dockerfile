@@ -223,6 +223,8 @@ RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
 RUN echo 'export CYCLONEDDS_URI=file:///multi_drone_slung_load_master/cyclonedds.xml' >> ~/.bashrc
 RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
 
+# For physical testing: RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc, 0 for simulation
+
 ##############
 ### ALIASES ##
 ##############
