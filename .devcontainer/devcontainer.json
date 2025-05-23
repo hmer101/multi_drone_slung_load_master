@@ -9,7 +9,8 @@
       "--privileged",
       "--network=host",
       "--env=DISPLAY=${env:DISPLAY}",
-      "--volume=/tmp/.X11-unix:/tmp/.X11-unix"
+      "--volume=/tmp/.X11-unix:/tmp/.X11-unix",
+      "--volume=/var/run/docker.sock:/var/run/docker.sock"
     ],
 
     // "--gpus", "all",

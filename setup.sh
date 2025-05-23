@@ -80,6 +80,8 @@ chmod 644 /multi_drone_slung_load_master/cyclonedds.xml
 # ifconfig lo multicast
 # route add -net 224.0.0.0 netmask 240.0.0.0 dev lo
 
+ip l set lo multicast on
+
 
 ##############
 ### PYTHON ###
