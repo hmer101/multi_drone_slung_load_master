@@ -149,8 +149,6 @@ RUN apt-get update && apt-get install -y curl gnupg lsb-release
 RUN curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key | apt-key add - \
  && echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" | tee /etc/apt/sources.list.d/ros2-latest.list
 
-#RUN apt-get update && apt-get install -y ros-humble-rmw-cyclonedds-cpp
-
 RUN apt-get install -y ros-humble-rmw-cyclonedds-cpp && \
     echo >> ~/.bashrc && \
     echo '# Path to library for cyclonedds' >> ~/.bashrc && \
@@ -191,6 +189,25 @@ RUN apt-get update && apt-get install -y \
 
 
 ##############
+### MOVE EARLIER ###
+##############
+# Install Docker CLI
+RUN apt-get update && \
+    apt-get install -y ca-certificates curl gnupg lsb-release && \
+    mkdir -p /etc/apt/keyrings && \
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg | \
+    gpg --dearmor -o /etc/apt/keyrings/docker.gpg && \
+    echo \
+      "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+      https://download.docker.com/linux/ubuntu \
+      $(lsb_release -cs) stable" | \
+      tee /etc/apt/sources.list.d/docker.list > /dev/null && \
+    apt-get update && \
+    apt-get install -y docker-ce-cli && \
+    rm -rf /var/lib/apt/lists/*
+
+
+##############
 ### ROS2 2 ###
 ##############
 
@@ -200,17 +217,11 @@ RUN apt-get update && apt-get install -y \
 
 RUN echo '# ROS2 RTPS network' >> ~/.bashrc
 RUN echo "export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST" >> ~/.bashrc 
-# RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
+#RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
 RUN echo "export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" >> ~/.bashrc
 RUN echo "export ROS_DOMAIN_ID=10" >> ~/.bashrc
 
 #RUN echo 'export CYCLONEDDS_URI=file:///multi_drone_slung_load_master/cyclonedds.xml' >> ~/.bashrc
-
-#echo 'export CYCLONEDDS_URI="<CycloneDDS><Domain><General><NetworkInterfaceAddress>wlo1</NetworkInterfaceAddress></General></Domain></CycloneDDS>"' >> ~/.bashrc && \
-#RUN echo 'export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET' >> ~/.bashrc
-
-#RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
-
 
 ##############
 ### ALIASES ##
