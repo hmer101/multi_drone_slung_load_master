@@ -52,13 +52,30 @@ git submodule update --init --recursive
 
 The deveopment environment is now set up and built so code can be run in the environment as normal.
 
+5. Set the required variables on each PX4 drone (through QGC):
+- UXRCE_DDS_DOM_ID=10
+- UXRCE_DDS_PTCFG=1
+
+
 #### Common errors
 - Gazebo GUI not appearing. Must run 'xhost +local:root' on host machine on every restart.
 
 When using CycloneDDS:
 - "failed to run multicast on lo" or similar -> Look in setup.sh and run the commands around line 79 to address this.
 - Drones getting stuck waiting for flags to be set before takeoff -> This is due to weird node and topic discovery problems in Cyclone. (Fastrtps is better for simulation). Restart VSCode (shouldn't have to rebuild container) and this might be better 
-- Topics aren't coming through a particular interface robustly -> Change the NetworkInterface in the cyclonedds.xml file to the interface that you would like to use (e.g. the ethernet interface) 
+- With ROS_LOCALHOST_ONLY=1, cannot echo PX4 topics. Need to set up PX4 variables using QGC. Set: UXRCE_DDS_DOM_ID=10, UXRCE_DDS_PTCFG=1 (so can use ROS_LOCALHOST_ONLY=1)
+
+
+On physical drone:
+- Can ping PX4 from container (ping 192.168.4.11), but cannot echo ros2 topics. 
+    - Need to set up PX4 variables using QGC. Set: UXRCE_DDS_DOM_ID=10, UXRCE_DDS_PTCFG=1 (so can use ROS_LOCALHOST_ONLY=1)
+
+
+Not required/Old:
+- (UXRCE_DDS_CFG = 1000, UXRCE_DDS_PRT - only if not starting in the 'extras' file on the SD card)
+- (Perhaps set: UXRCE_DDS_SYNCC to stop 'timesync' issue esp. in simulation)
+- (CycloneDDS) Topics aren't coming through a particular interface robustly -> Change the NetworkInterface in the cyclonedds.xml file to the interface that you would like to use (e.g. the ethernet interface) 
+
 
 ### Installation instructions - source
 #### Prerequisites
