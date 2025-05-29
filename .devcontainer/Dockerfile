@@ -243,6 +243,9 @@ RUN echo 'alias zenoh_gcs="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh
 RUN echo 'alias zenoh_desktop="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/tools/zenoh_desktop.sh"' >> ~/.bashrc
 RUN echo 'alias zenoh_laptop="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/tools/zenoh_laptop.sh"' >> ~/.bashrc
 RUN echo 'alias zenoh_drone="ros2 run zenoh_vendor zenoh-bridge-ros2dds -c /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/configs/zenoh_drone.json5"' >> ~/.bashrc
+RUN echo 'alias zenoh_sa="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_vendor/tools/zenoh_slung_aldrin.sh"' >> ~/.bashrc
+
+RUN echo 'alias mocap2="ros2 launch mocap vicon.launch.xml"' >> ~/.bashrc
 
 RUN echo 'alias slung_sim="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_slung_sitl_gz.sh"' >> ~/.bashrc
 RUN echo 'alias slung_nodes="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_nodes.sh"' >> ~/.bashrc
