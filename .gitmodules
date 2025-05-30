@@ -31,9 +31,6 @@
 [submodule "ws_ros2/src/zenoh_vendor"]
 	path = ws_ros2/src/zenoh_vendor
 	url = https://github.com/hmer101/zenoh_vendor.git
-[submodule "repos/acl-mocap-docker"]
-	path = repos/acl-mocap-docker
-	url = https://github.com/hmer101/acl-mocap-docker.git
 [submodule "ws_ros2/src/mocap"]
 	path = ws_ros2/src/mocap
 	url = https://gitlab.com/mit-acl/fsw/mocap.git
