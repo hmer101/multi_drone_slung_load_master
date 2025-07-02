@@ -96,6 +96,11 @@ pip install -r /multi_drone_slung_load_master/requirements.txt
 # apt install graphviz
 # pip install pyparsing==2.4.7
 
+# Fix xacro
+pip3 uninstall xacro -y
+apt update
+apt install --reinstall ros-humble-xacro
+
 ##############
 ### Micro-XRCE-DDS-Agent ###
 ##############

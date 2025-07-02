@@ -247,7 +247,10 @@ RUN echo 'alias zenoh_sa="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_
 
 RUN echo 'alias mocap2="ros2 launch mocap vicon.launch.xml"' >> ~/.bashrc
 
+RUN echo 'alias mk_px4="cd /multi_drone_slung_load_master/repos/PX4-Autopilot && make px4_sitl_default gz_x500"' >> ~/.bashrc
+
 RUN echo 'alias slung_sim="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_slung_sitl_gz.sh"' >> ~/.bashrc
+RUN echo 'alias slung_sim_rods="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_slung_sitl_gz.sh multi_rod_link"' >> ~/.bashrc
 RUN echo 'alias slung_nodes="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_nodes.sh"' >> ~/.bashrc
 RUN echo 'alias slung_end="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_end.sh"' >> ~/.bashrc
 
