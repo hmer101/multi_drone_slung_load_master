@@ -211,6 +211,10 @@ RUN apt-get update && \
 # RUN curl -L -o balena-etcher_1.19.25_amd64.deb https://github.com/balena-io/etcher/releases/download/v1.19.25/balena-etcher_1.19.25_amd64.deb &&\
 #     apt install -y ./balena-etcher_1.19.25_amd64.deb
 
+# Install python bindings for gz transport for moving items in gazebo
+RUN apt-get update && apt-get install -y \
+    python3-gz-transport13 \
+    && rm -rf /var/lib/apt/lists/*
 
 
 ##############
@@ -231,6 +235,10 @@ RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
 
 # For physical testing: RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc, 0 for simulation
 
+
+# Gazebo 
+RUN echo 'export GZ_SIM_RESOURCE_PATH=/multi_drone_slung_load_master/repos/PX4-Autopilot/Tools/simulation/gz/models:$GZ_SIM_RESOURCE_PATH' >> ~/.bashrc
+
 ##############
 ### ALIASES ##
 ##############
@@ -248,6 +256,8 @@ RUN echo 'alias zenoh_sa="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_
 RUN echo 'alias mocap2="ros2 launch mocap vicon.launch.xml"' >> ~/.bashrc
 
 RUN echo 'alias mk_px4="cd /multi_drone_slung_load_master/repos/PX4-Autopilot && make px4_sitl_default gz_x500"' >> ~/.bashrc
+RUN echo 'alias build_gz_rod="cd /multi_drone_slung_load_master/repos/PX4-Autopilot/Tools/simulation/gz/models/cable_rod && bash generate_sdf.sh"' >> ~/.bashrc
+RUN echo 'alias gz_rods="gz sim /multi_drone_slung_load_master/repos/PX4-Autopilot/Tools/simulation/gz/worlds/multi_rod_link.sdf"' >> ~/.bashrc
 
 RUN echo 'alias slung_sim="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_slung_sitl_gz.sh"' >> ~/.bashrc
 RUN echo 'alias slung_sim_rods="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_slung_sitl_gz.sh multi_rod_link"' >> ~/.bashrc
