@@ -270,6 +270,9 @@ RUN echo 'alias phys_drone="bash /multi_drone_slung_load_master/ws_ros2/src/mult
 
 RUN echo 'alias edit_bashrc="nano /root/.bashrc"' >> ~/.bashrc
 
+RUN echo 'alias cp_slung_results="cd /multi_drone_slung_load_master/ws_ros2/src/slung_pose_measurement/tools && bash /multi_drone_slung_load_master/ws_ros2/src/slung_pose_measurement/tools/copy_results_from_phys_system.sh"' >> ~/.bashrc
+RUN echo 'alias cp_bag="cd /multi_drone_slung_load_master/ws_ros2/src/slung_pose_measurement/tools && bash /multi_drone_slung_load_master/ws_ros2/src/slung_pose_measurement/tools/copy_rosbag.sh"' >> ~/.bashrc
+
 
 # Rosdep update
 #RUN rosdep update
