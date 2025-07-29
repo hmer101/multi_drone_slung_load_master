@@ -6,9 +6,3 @@ ws_ros2/log/
 ws_ros2/src/slung_pose_measurement/data_vault
 log/
 data/
-
-**/__pycache__/
-**/*.log
-**/build/
-**/install/
-**/.git/
