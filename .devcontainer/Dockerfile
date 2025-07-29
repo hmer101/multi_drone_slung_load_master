@@ -125,7 +125,8 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Download the AppImage
-RUN wget https://d176tv9ibo4jno.cloudfront.net/latest/QGroundControl.AppImage -O QGroundControl.AppImage
+#RUN wget https://d176tv9ibo4jno.cloudfront.net/latest/QGroundControl.AppImage -O QGroundControl.AppImage
+RUN wget https://github.com/mavlink/qgroundcontrol/releases/download/v5.0.6/QGroundControl-x86_64.AppImage -O QGroundControl.AppImage
 
 # Make it executable
 RUN chmod +x QGroundControl.AppImage
@@ -212,10 +213,32 @@ RUN apt-get update && \
 #     apt install -y ./balena-etcher_1.19.25_amd64.deb
 
 # Install python bindings for gz transport for moving items in gazebo
-RUN apt-get update && apt-get install -y \
-    python3-gz-transport13 \
-    && rm -rf /var/lib/apt/lists/*
+# Note: have to install this after the ROS2 setup, as it requires the ROS2 environment to be set up
+# RUN apt-get update && apt-get install -y \
+#     python3-gz-transport13 \
+#     && rm -rf /var/lib/apt/lists/*
 
+# Needed to make QGC GUI work on Alrdin
+RUN apt-get update && apt-get install -y libpipewire-0.3-0
+
+RUN apt-get update && apt-get install -y \
+    libgl1-mesa-glx \
+    libgl1-mesa-dri \
+    libglu1-mesa \
+    libxcb-glx0 \
+    libspeechd2 \
+    libasound2 \
+    libxrandr2 \
+    libxinerama1 \
+    libxcursor1 \
+    libpulse0 \
+    libnss3 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxtst6 \
+    libxrender1 \
+    mesa-utils \
+    && rm -rf /var/lib/apt/lists/*
 
 ##############
 ### ROS2 2 ###
