@@ -126,3 +126,6 @@ print_stage "Stage 4: PX4 setup"
 make px4_sitl gz_x500 # simulation
 
 # make px4_fmu-v6x_default # Hardware
+
+
+# NOTE: Sometimes have to run this script twice to properly set up

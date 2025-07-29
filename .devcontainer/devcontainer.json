@@ -5,17 +5,37 @@
       "dockerfile": "Dockerfile",
       "context": ".."
     },
+    
     "runArgs": [
-      "--privileged",
-      "--network=host",
+      "--gpus", "all",
+      "--env=NVIDIA_VISIBLE_DEVICES=all",
+      "--env=NVIDIA_DRIVER_CAPABILITIES=compute,video,utility,graphics,display",
       "--env=DISPLAY=${env:DISPLAY}",
+      "--env", "QT_X11_NO_MITSHM=1",
+      "--env", "XDG_RUNTIME_DIR=/tmp/runtime-root",
       "--volume=/tmp/.X11-unix:/tmp/.X11-unix",
-      "--volume=/var/run/docker.sock:/var/run/docker.sock"
+      "--volume=/var/run/docker.sock:/var/run/docker.sock",
+      "--privileged",
+      "--network=host"
     ],
+
+        // "runArgs": [
+    //   "--gpus", "all",
+    //   "--env", "NVIDIA_VISIBLE_DEVICES=all",
+    //   "--env", "NVIDIA_DRIVER_CAPABILITIES=compute,video,utility,graphics,display", 
+    //   "--env", "DISPLAY=${env:DISPLAY}",
+    //   "--env", "QT_X11_NO_MITSHM=1",
+    //   "--env", "XDG_RUNTIME_DIR=/tmp/runtime-root",  
+    //   "--volume", "/tmp/.X11-unix:/tmp/.X11-unix",
+    //   "--volume", "/var/run/docker.sock:/var/run/docker.sock",
+    //   "--privileged",
+    //   "--network=host"
+    // ],
 
     // "--gpus", "all",
     // "--env=NVIDIA_VISIBLE_DEVICES=all",
     // "--env=NVIDIA_DRIVER_CAPABILITIES=compute,video,utility",
+    // "--env", "QT_X11_NO_MITSHM=1",
 
     "workspaceFolder": "/${localWorkspaceFolderBasename}",
     "workspaceMount": "source=${localWorkspaceFolder},target=/${localWorkspaceFolderBasename},type=bind",
