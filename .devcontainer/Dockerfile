@@ -182,12 +182,12 @@ RUN update-alternatives --install /usr/bin/python python /usr/bin/python3 1
 ### GPU DRIVERS ##
 # (update 570 to correct version for your GPU - check in `additional drivers' on your host system)
 ##############
-RUN apt-get update && apt-get install -y \
-    libgl1-mesa-glx \
-    libgl1-mesa-dri \
-    libnvidia-gl-570
+# RUN apt-get update && apt-get install -y \
+#     libgl1-mesa-glx \
+#     libgl1-mesa-dri \
+#     libnvidia-gl-575
 
-
+#libnvidia-gl-570
 
 ##############
 ### MOVE EARLIER ###
@@ -219,26 +219,26 @@ RUN apt-get update && \
 #     && rm -rf /var/lib/apt/lists/*
 
 # Needed to make QGC GUI work on Alrdin
-RUN apt-get update && apt-get install -y libpipewire-0.3-0
+# RUN apt-get update && apt-get install -y libpipewire-0.3-0
 
-RUN apt-get update && apt-get install -y \
-    libgl1-mesa-glx \
-    libgl1-mesa-dri \
-    libglu1-mesa \
-    libxcb-glx0 \
-    libspeechd2 \
-    libasound2 \
-    libxrandr2 \
-    libxinerama1 \
-    libxcursor1 \
-    libpulse0 \
-    libnss3 \
-    libxcomposite1 \
-    libxdamage1 \
-    libxtst6 \
-    libxrender1 \
-    mesa-utils \
-    && rm -rf /var/lib/apt/lists/*
+# RUN apt-get update && apt-get install -y \
+#     libgl1-mesa-glx \
+#     libgl1-mesa-dri \
+#     libglu1-mesa \
+#     libxcb-glx0 \
+#     libspeechd2 \
+#     libasound2 \
+#     libxrandr2 \
+#     libxinerama1 \
+#     libxcursor1 \
+#     libpulse0 \
+#     libnss3 \
+#     libxcomposite1 \
+#     libxdamage1 \
+#     libxtst6 \
+#     libxrender1 \
+#     mesa-utils \
+#     && rm -rf /var/lib/apt/lists/*
 
 ##############
 ### ROS2 2 ###
