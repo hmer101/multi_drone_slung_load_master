@@ -43,6 +43,7 @@ pybind11==2.10.4
 pybullet==3.2.5
 pydsdl==1.16.1
 Pygments==2.14.0
+pymanopt[autograd]==2.2.1
 pymap3d==2.9.1
 pymavlink==2.4.37
 pyparsing==3.0.9
