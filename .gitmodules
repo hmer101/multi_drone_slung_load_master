@@ -13,3 +13,30 @@
 [submodule "repos/PX4-Autopilot"]
 	path = repos/PX4-Autopilot
 	url = https://github.com/hmer101/PX4-Autopilot.git
+[submodule "ws_ros2/src/highbay_vicon_px4"]
+	path = ws_ros2/src/highbay_vicon_px4
+	url = https://github.com/hmer101/highbay_vicon_px4.git
+[submodule "repos/Micro-XRCE-DDS-Agent"]
+	path = repos/Micro-XRCE-DDS-Agent
+	url = https://github.com/hmer101/Micro-XRCE-DDS-Agent.git
+[submodule "repos/drone_offboard_computer"]
+	path = repos/drone_offboard_computer
+	url = https://github.com/hmer101/drone_offboard_computer.git
+[submodule "ws_ros2/src/multi_drone_slung_load_cpp"]
+	path = ws_ros2/src/multi_drone_slung_load_cpp
+	url = https://github.com/hmer101/multi_drone_slung_load_cpp.git
+[submodule "ws_ros2/src/ros_gz"]
+	path = ws_ros2/src/ros_gz
+	url = https://github.com/hmer101/ros_gz.git
+[submodule "ws_ros2/src/zenoh_vendor"]
+	path = ws_ros2/src/zenoh_vendor
+	url = https://github.com/hmer101/zenoh_vendor.git
+[submodule "ws_ros2/src/mocap"]
+	path = ws_ros2/src/mocap
+	url = https://gitlab.com/mit-acl/fsw/mocap.git
+[submodule "repos/drone_misc"]
+	path = repos/drone_misc
+	url = https://github.com/hmer101/drone_misc.git
+[submodule "ws_ros2/src/drone_estimators"]
+	path = ws_ros2/src/drone_estimators
+	url = https://github.com/hmer101/drone_estimators.git

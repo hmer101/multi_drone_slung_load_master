@@ -1,0 +1,1 @@
+echo "export ROS_LOCALHOST_ONLY=0" >> ~/.bashrc
