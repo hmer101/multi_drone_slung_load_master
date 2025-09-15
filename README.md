@@ -15,11 +15,78 @@ Code to acompany the ICRA 2025 submission "A Platform for Visual Pose Estimation
 - Flight in testing apparatus: https://bit.ly/3Xrp9rz
 
 ## Installation
-### Prerequisites
+### Installation instructions - Docker devcontainer
+#### Prerequisites
+- [Docker apt install](https://docs.docker.com/engine/install/ubuntu/) (preferred if Linux) or [Docker Desktop](https://docs.docker.com/desktop/setup/install/linux/)
+     Allow X11 connections to Docker by running this in a host Linux terminal:
+     ```
+     xhost +local:root
+     ```
+- VS code + containers extension (sign in to sync extensions)
+- Git with appropriate authentication such as `gh auth login'
+
+#### Steps
+1. Clone
+```
+git clone -b feature/mocap https://github.com/hmer101/multi_drone_slung_load_master.git --recurse-submodules
+```
+
+2. Setup submodules
+```
+cd multi_drone_slung_load_master
+git submodule update --init --recursive
+```
+
+3. Open devcontainer in VSCode
+   - Open VSCode
+   - Open the multi_drone_slung_load_master folder
+   - Open VSCode's command pallet (Cntrl + shift + p) and type: 'rebuild and reopen in container'. Run this command
+  
+4. Run setup inside the container (may be done automatically by devcontainer)
+   - In VSCode terminal inside the container, run:
+
+     ```
+     cd /multi_drone_slung_load_master
+     source ./setup.sh
+     source ./activate_simulation.sh #OR: source ./activate_physical.sh depending on if you want to run the simulation or physical world version
+     ```
+
+The deveopment environment is now set up and built so code can be run in the environment as normal.
+
+5. (In real world) Set the required variables on each PX4 drone (through QGC):
+- UXRCE_DDS_DOM_ID=10
+- UXRCE_DDS_PTCFG=1
+
+(In simulation)
+To remove noise from simulated GPS (line 117-119): /multi_drone_slung_load_master/repos/PX4-Autopilot/src/modules/simulation/sensor_gps_sim/SensorGpsSim.cpp
+
+
+#### Common errors
+- Gazebo GUI not appearing. Must run 'xhost +local:root' on host machine on every restart.
+
+When using CycloneDDS:
+- "failed to run multicast on lo" or similar -> Look in setup.sh and run the commands around line 79 to address this.
+- Drones getting stuck waiting for flags to be set before takeoff -> This is due to weird node and topic discovery problems in Cyclone. (Fastrtps is better for simulation). Restart VSCode (shouldn't have to rebuild container) and this might be better 
+- With ROS_LOCALHOST_ONLY=1, cannot echo PX4 topics. Need to set up PX4 variables using QGC. Set: UXRCE_DDS_DOM_ID=10, UXRCE_DDS_PTCFG=1 (so can use ROS_LOCALHOST_ONLY=1)
+
+
+On physical drone:
+- Can ping PX4 from container (ping 192.168.4.11), but cannot echo ros2 topics. 
+    - Need to set up PX4 variables using QGC. Set: UXRCE_DDS_DOM_ID=10, UXRCE_DDS_PTCFG=1 (so can use ROS_LOCALHOST_ONLY=1)
+
+
+Not required/Old:
+- (UXRCE_DDS_CFG = 1000, UXRCE_DDS_PRT - only if not starting in the 'extras' file on the SD card)
+- (Perhaps set: UXRCE_DDS_SYNCC to stop 'timesync' issue esp. in simulation)
+- (CycloneDDS) Topics aren't coming through a particular interface robustly -> Change the NetworkInterface in the cyclonedds.xml file to the interface that you would like to use (e.g. the ethernet interface) 
+
+
+### Installation instructions - source
+#### Prerequisites
 - Ubuntu 22.04
 - ROS2 Humble
 
-### Installation instructions
+#### Steps
 1. Install all prerequisites 
 2. Clone the repository and all submodules to your home directory (~/) with:
 ```

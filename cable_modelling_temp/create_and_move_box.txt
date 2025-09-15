@@ -1,0 +1,58 @@
+sdf: "<sdf version='1.7'>
+  <model name='box'>
+    <static>false</static>
+    <link name='link'>
+      <pose>0 0 0.5 0 0 0</pose>
+      <collision name='collision'>
+        <geometry>
+          <box>
+            <size>1 1 1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='visual'>
+        <geometry>
+          <box>
+            <size>1 1 1</size>
+          </box>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>"
+
+
+# WORKS
+gz service -s /world/empty/create \
+--reqtype gz.msgs.EntityFactory \
+--reptype gz.msgs.Boolean \
+--timeout 3000 \
+--req 'sdf: "<sdf version=\"1.7\"><model name=\"box\"><static>false</static><link name=\"link\"><pose>0 0 0.5 0 0 0</pose><collision name=\"collision\"><geometry><box><size>1 1 1</size></box></geometry></collision><visual name=\"visual\"><geometry><box><size>1 1 1</size></box></geometry></visual></link></model></sdf>"'
+
+
+# Visual box only
+gz service -s /world/empty/create \
+--reqtype gz.msgs.EntityFactory \
+--reptype gz.msgs.Boolean \
+--timeout 3000 \
+--req 'sdf: "<sdf version=\"1.7\"><model name=\"box\"><static>false</static><link name=\"box_link\"><pose>0 0 1 0 0 0</pose><inertial><pose>0 0 0 0 0 0</pose><mass>0.0</mass><inertia><ixx>0.0</ixx><ixy>0.0</ixy><ixz>0.0</ixz><iyy>0.0</iyy><iyz>0.0</iyz><izz>0.0</izz></inertia></inertial><visual name=\"box_visual\"><pose>0 0 0 0 0 0</pose><geometry><box><size>1 1 1</size></box></geometry><material><ambient>0.1 0.8 0.1 1</ambient><diffuse>0.1 0.8 0.1 1</diffuse></material></visual></link></model></sdf>"'
+
+
+
+# 
+gz service -s /world/empty/set_pose_vector \
+  --reqtype gz.msgs.Pose_V \
+  --reptype gz.msgs.Boolean \
+  --timeout 3000 \
+  --req 'pose { name: "box" position { x: 2.0 y: 3.0 z: 1.0 } orientation { x: 0 y: 0 z: 0 w: 1 } }'
+
+gz service -s /world/default/set_pose_vector \
+  --reqtype gz.msgs.Pose_V \
+  --reptype gz.msgs.Boolean \
+  --timeout 3000 \
+  --req 'pose { name: "swarm" position { x: 2.0 y: 3.0 z: 10.0 } orientation { x: 0 y: 0 z: 0 w: 1 } }'
+
+
+
+  #apt install python3-gz-transport13
+  # pip install protobuf==3.20.*
