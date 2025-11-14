@@ -170,4 +170,4 @@ log/
 data/
 
 # Authentication files
-.auth/
+.auth/*
