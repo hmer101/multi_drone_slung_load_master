@@ -48,13 +48,17 @@ git submodule update --init --recursive
      ```
      cd /multi_drone_slung_load_master
      source ./setup.sh
+     source ./activate_simulation.sh #OR: source ./activate_physical.sh depending on if you want to run the simulation or physical world version
      ```
 
 The deveopment environment is now set up and built so code can be run in the environment as normal.
 
-5. Set the required variables on each PX4 drone (through QGC):
+5. (In real world) Set the required variables on each PX4 drone (through QGC):
 - UXRCE_DDS_DOM_ID=10
 - UXRCE_DDS_PTCFG=1
+
+(In simulation)
+To remove noise from simulated GPS (line 117-119): /multi_drone_slung_load_master/repos/PX4-Autopilot/src/modules/simulation/sensor_gps_sim/SensorGpsSim.cpp
 
 
 #### Common errors

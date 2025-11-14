@@ -34,3 +34,9 @@
 [submodule "ws_ros2/src/mocap"]
 	path = ws_ros2/src/mocap
 	url = https://gitlab.com/mit-acl/fsw/mocap.git
+[submodule "repos/drone_misc"]
+	path = repos/drone_misc
+	url = https://github.com/hmer101/drone_misc.git
+[submodule "ws_ros2/src/drone_estimators"]
+	path = ws_ros2/src/drone_estimators
+	url = https://github.com/hmer101/drone_estimators.git

@@ -125,7 +125,8 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Download the AppImage
-RUN wget https://d176tv9ibo4jno.cloudfront.net/latest/QGroundControl.AppImage -O QGroundControl.AppImage
+#RUN wget https://d176tv9ibo4jno.cloudfront.net/latest/QGroundControl.AppImage -O QGroundControl.AppImage
+RUN wget https://github.com/mavlink/qgroundcontrol/releases/download/v5.0.6/QGroundControl-x86_64.AppImage -O QGroundControl.AppImage
 
 # Make it executable
 RUN chmod +x QGroundControl.AppImage
@@ -181,12 +182,12 @@ RUN update-alternatives --install /usr/bin/python python /usr/bin/python3 1
 ### GPU DRIVERS ##
 # (update 570 to correct version for your GPU - check in `additional drivers' on your host system)
 ##############
-RUN apt-get update && apt-get install -y \
-    libgl1-mesa-glx \
-    libgl1-mesa-dri \
-    libnvidia-gl-570
+# RUN apt-get update && apt-get install -y \
+#     libgl1-mesa-glx \
+#     libgl1-mesa-dri \
+#     libnvidia-gl-575
 
-
+#libnvidia-gl-570
 
 ##############
 ### MOVE EARLIER ###
@@ -206,12 +207,42 @@ RUN apt-get update && \
     apt-get install -y docker-ce-cli && \
     rm -rf /var/lib/apt/lists/*
 
+# Gazebo transport msgs
+# RUN apt-get update && \
+#     apt-get install -y python3-gz-transport13 python3-gz-msgs10
+
 
 # Install balena etcher (run with command: balena-etcher)
 # RUN curl -L -o balena-etcher_1.19.25_amd64.deb https://github.com/balena-io/etcher/releases/download/v1.19.25/balena-etcher_1.19.25_amd64.deb &&\
 #     apt install -y ./balena-etcher_1.19.25_amd64.deb
 
+# Install python bindings for gz transport for moving items in gazebo
+# Note: have to install this after the ROS2 setup, as it requires the ROS2 environment to be set up
+# RUN apt-get update && apt-get install -y \
+#     python3-gz-transport13 \
+#     && rm -rf /var/lib/apt/lists/*
 
+# Needed to make QGC GUI work on Alrdin
+# RUN apt-get update && apt-get install -y libpipewire-0.3-0
+
+# RUN apt-get update && apt-get install -y \
+#     libgl1-mesa-glx \
+#     libgl1-mesa-dri \
+#     libglu1-mesa \
+#     libxcb-glx0 \
+#     libspeechd2 \
+#     libasound2 \
+#     libxrandr2 \
+#     libxinerama1 \
+#     libxcursor1 \
+#     libpulse0 \
+#     libnss3 \
+#     libxcomposite1 \
+#     libxdamage1 \
+#     libxtst6 \
+#     libxrender1 \
+#     mesa-utils \
+#     && rm -rf /var/lib/apt/lists/*
 
 ##############
 ### ROS2 2 ###
@@ -231,6 +262,10 @@ RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc
 
 # For physical testing: RUN echo "export ROS_LOCALHOST_ONLY=1" >> ~/.bashrc, 0 for simulation
 
+
+# Gazebo 
+RUN echo 'export GZ_SIM_RESOURCE_PATH=/multi_drone_slung_load_master/repos/PX4-Autopilot/Tools/simulation/gz/models:$GZ_SIM_RESOURCE_PATH' >> ~/.bashrc
+
 ##############
 ### ALIASES ##
 ##############
@@ -247,7 +282,12 @@ RUN echo 'alias zenoh_sa="bash /multi_drone_slung_load_master/ws_ros2/src/zenoh_
 
 RUN echo 'alias mocap2="ros2 launch mocap vicon.launch.xml"' >> ~/.bashrc
 
+RUN echo 'alias mk_px4="cd /multi_drone_slung_load_master/repos/PX4-Autopilot && make px4_sitl_default gz_x500"' >> ~/.bashrc
+RUN echo 'alias build_gz_rod="cd /multi_drone_slung_load_master/repos/PX4-Autopilot/Tools/simulation/gz/models/cable_rod && bash generate_sdf.sh"' >> ~/.bashrc
+RUN echo 'alias gz_rods="gz sim /multi_drone_slung_load_master/repos/PX4-Autopilot/Tools/simulation/gz/worlds/multi_rod_link.sdf"' >> ~/.bashrc
+
 RUN echo 'alias slung_sim="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_slung_sitl_gz.sh"' >> ~/.bashrc
+RUN echo 'alias slung_sim_rods="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_slung_sitl_gz.sh multi_rod_link"' >> ~/.bashrc
 RUN echo 'alias slung_nodes="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_nodes.sh"' >> ~/.bashrc
 RUN echo 'alias slung_end="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/sim_end.sh"' >> ~/.bashrc
 
@@ -256,6 +296,9 @@ RUN echo 'alias phys_load="bash /multi_drone_slung_load_master/ws_ros2/src/multi
 RUN echo 'alias phys_drone="bash /multi_drone_slung_load_master/ws_ros2/src/multi_drone_slung_load/tools/phys_start_drone.sh"' >> ~/.bashrc
 
 RUN echo 'alias edit_bashrc="nano /root/.bashrc"' >> ~/.bashrc
+
+RUN echo 'alias cp_slung_results="cd /multi_drone_slung_load_master/ws_ros2/src/slung_pose_measurement/tools && bash /multi_drone_slung_load_master/ws_ros2/src/slung_pose_measurement/tools/copy_results_from_phys_system.sh"' >> ~/.bashrc
+RUN echo 'alias cp_bag="cd /multi_drone_slung_load_master/ws_ros2/src/slung_pose_measurement/tools && bash /multi_drone_slung_load_master/ws_ros2/src/slung_pose_measurement/tools/copy_rosbag.sh"' >> ~/.bashrc
 
 
 # Rosdep update
