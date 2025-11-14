@@ -208,8 +208,8 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Gazebo transport msgs
-RUN apt-get update && \
-    apt-get install -y python3-gz-transport13 python3-gz-msgs10
+# RUN apt-get update && \
+#     apt-get install -y python3-gz-transport13 python3-gz-msgs10
 
 
 # Install balena etcher (run with command: balena-etcher)
