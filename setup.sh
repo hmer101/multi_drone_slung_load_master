@@ -63,7 +63,7 @@ mkdir -p build && \
 cd build && \
 cmake .. && \
 make && \
-cp frame_transforms.cpython-310-x86_64-linux-gnu.so ../../frame_transforms.so
+cp _frame_transforms.cpython-310-x86_64-linux-gnu.so ../../_frame_transforms.so
 
 # Get dependencies for gz_bridge
 cd /multi_drone_slung_load_master/ws_ros2/
@@ -113,6 +113,14 @@ make
 make install #sudo
 ldconfig /usr/local/lib/ #sudo
 
+
+##############
+### Simulation ###
+##############
+# Install additional dependencies for Gazebo PX4 SITL simulation
+apt-get update && apt-get install -y \
+    python3-gz-transport13 \
+    && rm -rf /var/lib/apt/lists/*
 
 ##############
 ### PX4 2 ###

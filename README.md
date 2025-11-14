@@ -2,6 +2,14 @@
 
 Code to acompany the ICRA 2025 submission "A Platform for Visual Pose Estimation in a Multi-Drone Slung Load System" - Harvey Merton and Ian W. Hunter. Data for this paper can be found in ws_ros2/src/slung_pose_measurement/data.
 
+
+## Useful commands
+Set parameters dynamically (see multi_drone_slung_load/tools):
+
+ros2 param set /px4_1/drone1 cable_length 2.0
+ros2 param get /px4_1/drone1 cable_length
+
+
 ### Platform: Simulation and real world
 ![Platform](https://github.com/hmer101/multi_drone_slung_load_master/blob/main/gif_platform_sim_vs_real.gif)
 
