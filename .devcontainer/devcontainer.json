@@ -5,25 +5,41 @@
       "dockerfile": "Dockerfile",
       "context": ".."
     },
-    "runArgs": [
+    
+    // "runArgs": [
+    //   "--privileged",
+    //   "--network=host",
+    //   "--env", "DISPLAY=${env:DISPLAY}",
+    //   "--volume=/tmp/.X11-unix:/tmp/.X11-unix",
+    //   "--volume=/var/run/docker.sock:/var/run/docker.sock"
+    // ],
+
+      "runArgs": [
       "--privileged",
       "--network=host",
-      "--env=DISPLAY=${env:DISPLAY}",
-      "--volume=/tmp/.X11-unix:/tmp/.X11-unix",
-      "--volume=/var/run/docker.sock:/var/run/docker.sock"
+      "--gpus", "all",
+      "--env", "NVIDIA_VISIBLE_DEVICES=all",
+      "--env", "NVIDIA_DRIVER_CAPABILITIES=compute,video,utility,graphics,display", 
+      "--env", "DISPLAY=${env:DISPLAY}",
+      "--env", "QT_X11_NO_MITSHM=1",
+      "--env", "XDG_RUNTIME_DIR=/tmp/runtime-root",  
+      "--volume", "/tmp/.X11-unix:/tmp/.X11-unix",
+      "--volume", "/var/run/docker.sock:/var/run/docker.sock"
     ],
 
     // "--gpus", "all",
     // "--env=NVIDIA_VISIBLE_DEVICES=all",
     // "--env=NVIDIA_DRIVER_CAPABILITIES=compute,video,utility",
 
+    
     "workspaceFolder": "/${localWorkspaceFolderBasename}",
     "workspaceMount": "source=${localWorkspaceFolder},target=/${localWorkspaceFolderBasename},type=bind",
     
     "customizations": {
       "vscode": {
         "extensions": [
-          "ms-vscode-remote.remote-containers"
+          "ms-vscode-remote.remote-containers",
+          "ms-python.python"
         ]
       }
     }//

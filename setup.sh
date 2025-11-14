@@ -76,11 +76,10 @@ colcon build --packages-skip px4_msgs
 chmod 644 /multi_drone_slung_load_master/cyclonedds.xml
 
 # Manually enable multicast on the loopback interface (required for ROS2 to work with CycloneDDS)
-# Run this if a ros node says "failed to run multicast on lo" or similar
 # ifconfig lo multicast
 # route add -net 224.0.0.0 netmask 240.0.0.0 dev lo
 
-#ip l set lo multicast on
+#ip l set lo multicast on # Run this if a ros node says "failed to run multicast on lo" or similar
 
 
 ##############
@@ -95,6 +94,11 @@ pip install -r /multi_drone_slung_load_master/requirements.txt
 # apt update
 # apt install graphviz
 # pip install pyparsing==2.4.7
+
+# Fix xacro
+pip3 uninstall xacro -y
+apt update
+apt install --reinstall ros-humble-xacro
 
 ##############
 ### Micro-XRCE-DDS-Agent ###
@@ -121,3 +125,6 @@ print_stage "Stage 4: PX4 setup"
 make px4_sitl gz_x500 # simulation
 
 # make px4_fmu-v6x_default # Hardware
+
+
+# NOTE: Sometimes have to run this script twice to properly set up
