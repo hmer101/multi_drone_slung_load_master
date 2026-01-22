@@ -40,3 +40,6 @@
 [submodule "ws_ros2/src/drone_estimators"]
 	path = ws_ros2/src/drone_estimators
 	url = https://github.com/hmer101/drone_estimators.git
+[submodule "ws_ros2/src/slung_load_downwash"]
+	path = ws_ros2/src/slung_load_downwash
+	url = https://github.com/hmer101/slung_load_downwash.git
