@@ -1,4 +1,6 @@
 # Slung load carrying with a multi-drone system
+![Mocap](https://github.com/hmer101/multi_drone_slung_load_master/blob/main/gif_mocap_flights.gif)
+
 
 The full open-source codebase to fly a multi-UAV slung load system using PX4 and pixhawk-controlled drones. The system is built using C++ and python ROS2 modules primarily to run research experiments. It can be used in simulation, in a motion capture room, or outdoors with GNSS.
 
