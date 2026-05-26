@@ -16,7 +16,7 @@ The repository that contains the data and processing scripts for this paper can 
 ![Vision](https://github.com/hmer101/multi_drone_slung_load_master/blob/main/gif_visual_pose_filter.gif)
 
 ## Videos
-- ICRA 2026 accompanying overview video: 
+- ICRA 2026 accompanying overview video: https://www.youtube.com/watch?v=VATTPYYDwYY
 - Gazebo simulation: https://youtu.be/L-jx-SenBfA
 - Real world flight: https://youtu.be/4FRBUPgz-X4
 - Flight in testing apparatus: https://bit.ly/3Xrp9rz
