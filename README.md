@@ -1,6 +1,13 @@
 # Slung load carrying with a multi-drone system
 
-Code to acompany the ICRA 2025 submission "A Platform for Visual Pose Estimation in a Multi-Drone Slung Load System" - Harvey Merton and Ian W. Hunter. Data for this paper can be found in ws_ros2/src/slung_pose_measurement/data.
+The full open-source codebase to fly a multi-UAV slung load system using PX4 and pixhawk-controlled drones. The system is built using C++ and python ROS2 modules primarily to run research experiments. It can be used in simulation, in a motion capture room, or outdoors with GNSS.
+
+If you use this code in a research setting, please cite:
+
+ADD BIBTEX CITATION HERE
+
+The repository that contains the data and processing scripts for this paper can be found [here](https://github.com/hmer101/musls_cable_modeling/). 
+
 
 ### Platform: Simulation and real world
 ![Platform](https://github.com/hmer101/multi_drone_slung_load_master/blob/main/gif_platform_sim_vs_real.gif)
@@ -9,7 +16,7 @@ Code to acompany the ICRA 2025 submission "A Platform for Visual Pose Estimation
 ![Vision](https://github.com/hmer101/multi_drone_slung_load_master/blob/main/gif_visual_pose_filter.gif)
 
 ## Videos
-- ICRA 2025 accompanying overview video: https://youtu.be/sau39pGFgZc
+- ICRA 2026 accompanying overview video: 
 - Gazebo simulation: https://youtu.be/L-jx-SenBfA
 - Real world flight: https://youtu.be/4FRBUPgz-X4
 - Flight in testing apparatus: https://bit.ly/3Xrp9rz
@@ -132,25 +139,13 @@ A Docker container is coming soon.
 - Change configuration files in /ws_ros2/src/multi_drone_slung_load/config. Always rebuild and source before running.
 
 ## Running 
-The system can either be run in simulation or outdoors.
+The system can either be run in simulation, in a motion capture room, or outdoors. The aliases found at the end of the [Dockerfile](https://github.com/hmer101/multi_drone_slung_load_master/blob/main/.devcontainer/Dockerfile) provide all of the commands required to run the simulation and the real-world system.
 
-### Simulation
-1. Launch the simulated environment in a bash terminal with:
-  ```
-./ws_ros2/src/multi_drone_slung_load/tools/spawn_slung_sitl_gazebo.sh
-```
-2. Open a new bash terminal and run:
-```
-ros2 launch multi_drone_slung_load sim.launch.py
-```
-
-### Real world (outdoors)
+### Building Real World System 
 The following section describes how to build the real-world system capable of outdoor flight.
 
-> Running aerial drone experiments outdoors is dangerous; there are many variables that could make previously functioning code malfunction. Always simulate and test on the testing rig described below before attempting unconstrained flight. Ensure you comply with local drone flying regulations. The authors make no guarntees that the provided code will function as expected, and are not liable for any accidents that occur as a result of running this code.
+> Running aerial drone experiments outdoors is dangerous; there are many variables that could make previously functioning code malfunction. Always simulate and test on the testing rig described below before attempting unconstrained flight. Ensure you comply with local drone flying regulations. The authors make no guarantees that the provided code will function as expected, and are not liable for any accidents that occur as a result of running this code.
 
-
-### Building
 **Multi-drone slung load system BOM**
 | **Item**                                                             | **Cost (\$)** | **Quantity** | **Total cost (\$)** |
 |----------------------------------------------------------------------|---------------|--------------|---------------------|
