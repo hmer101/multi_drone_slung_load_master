@@ -171,3 +171,4 @@ data/
 
 # Authentication files
 .auth/*
+/.auth/
