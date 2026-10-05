@@ -6,10 +6,27 @@ The full open-source codebase to fly a multi-UAV slung load system using **PX4**
 
 If you use this code in a research setting, please cite:
 
-ADD BIBTEX CITATION HERE
+```text
+@inproceedings{merton2026dynamics,
+  title={Dynamics Modeling of a Multi-UAV Slung Load System Using a Discrete-Link Cable Approach},
+  author={Merton, Harvey and Hunter, Ian W},
+  booktitle={2026 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages={15757--15764},
+  year={2026},
+  organization={IEEE}
+}
+```
+The repository that contains the data and processing scripts for this paper can be found [here](https://github.com/hmer101/musls_cable_modeling/). For a more complete discussion of the design of the drone-load system, and some other ideas tested with the system, see:   
 
-The repository that contains the data and processing scripts for this paper can be found [here](https://github.com/hmer101/musls_cable_modeling/). 
-
+```text
+@thesis{merton_2024,
+     title={State and Dynamics Estimation in an Outdoor Multi-Drone Slung Load System},
+     url={https://hdl.handle.net/1721.1/157197},
+     school={Massachusetts Institute of Technology},
+     author={Merton, Harvey},
+     year={2024},
+     month=Sep}
+```
 
 ### Platform: Simulation and real world
 ![Platform](https://github.com/hmer101/multi_drone_slung_load_master/blob/main/gif_platform_sim_vs_real.gif)
