@@ -49,7 +49,11 @@ The repository that contains the data and processing scripts for this paper can 
      xhost +local:root
      ```
 - VS code + containers extension (sign in to sync extensions)
-- Git with appropriate authentication such as `gh auth login'
+- Git with appropriate authentication such as `gh auth login`
+
+Authenticate GitHub and Balena at runtime when needed. Docker image builds do not
+require authentication tokens or SSH keys. Keep credentials outside image layers
+and never publish images built with the former embedded credentials.
 
 #### Steps
 1. Clone

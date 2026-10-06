@@ -65,11 +65,7 @@ RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | t
     && apt update \
     && apt install -y gh
 
-# Copy the token file into the container
-COPY .auth/token_gh.txt /root/token_gh.txt
-
-# Authenticate GitHub using the token from the file
-RUN cat /root/token_gh.txt | gh auth login --with-token && rm /root/token_gh.txt
+# Authenticate at runtime; never store credentials in image layers.
 
 # Setup git credentials
 RUN git config --global user.name "Harvey Merton" \
@@ -92,12 +88,7 @@ RUN curl -L "https://github.com/balena-io/balena-cli/releases/download/$BALENA_C
 # Add Balena CLI to the PATH
 ENV PATH="/opt/balena-cli:$PATH"
 
-# Login to Balena
-# Copy the token file into the container
-COPY .auth/token_balena.txt /root/token_balena.txt
-
-# Authenticate Balena using the token from the file
-RUN cat /root/token_balena.txt | balena login --token && rm /root/token_balena.txt
+# Authenticate at runtime; never store credentials in image layers.
 
 
 ##############

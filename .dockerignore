@@ -6,3 +6,9 @@ ws_ros2/log/
 ws_ros2/src/slung_pose_measurement/data_vault
 log/
 data/
+
+# Credentials and Git history must not enter the build context.
+.auth/
+**/.auth/
+.git
+**/.git
